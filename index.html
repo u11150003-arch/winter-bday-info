@@ -2,940 +2,2107 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WINTER生咖資訊網</title>
-  
-  <!-- 引入指定字型: Chocolate Classical Sans (中) & Cossette Titre (英) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Chocolate+Classical+Sans&family=Cossette+Titre:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#7b9cb0" id="themeColorMeta">
+  <title>WINTER WILDWEST</title>
 
+  <!-- 網頁與手機加入主畫面縮圖（白底小狗） -->
+  <link rel="icon" id="dynamicFavicon" type="image/png" href="https://raw.githubusercontent.com/u11150003-arch/winter-wildwest/main/Pponyohat.png">
+  <link rel="apple-touch-icon" id="dynamicAppleIcon" href="https://raw.githubusercontent.com/u11150003-arch/winter-wildwest/main/Pponyohat.png">
+
+  <meta property="og:title" content="WINTER WILDWEST">
+  <meta property="og:description" content="Visit Winter and Pponyo in the Wild West">
+  <meta property="og:image" content="https://raw.githubusercontent.com/u11150003-arch/winter-wildwest/main/Pponyohat.png">
+
+  <link rel="stylesheet" href="https://unpkg.com/98.css">
   <style>
+    * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent; 
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
     :root {
-      /* 西部荒野 × 摩卡棕 × 莫蘭迪低飽和色系 */
-      --mocha-deep: #251b16;         /* 頁面背景深摩卡 */
-      --mocha-card-bg: #352720;     /* 頂部外框深褐 */
-      --mocha-border: #523f35;      /* 莫蘭迪褐木邊框 */
-      --morandi-light: #fcfaf7;     /* GitHub 卡片主體 (燕麥白) */
-      --morandi-gray: #f4eee7;      /* 檔案列表交替淡底色 */
-      --morandi-border: #d8ccc1;    /* 檔案分隔線 */
-      --morandi-text: #2c201a;      /* 深摩卡內文字 */
-      --morandi-sub: #746358;       /* 次要灰色文字 */
-      --leather-accent: #9a6645;    /* 西部皮革金棕色 */
-      --leather-hover: #b47953;
-      --gold-star: #c89655;
+      /* 低飽和度淡金色星形游標 */
+      --soft-star-cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><polygon points='12,1.5 15.3,8.8 23.2,9.6 17.2,14.8 19,22.6 12,18.5 5,22.6 6.8,14.8 0.8,9.6 8.7,8.8' fill='%23ecd674' stroke='%238a7131' stroke-width='1.5'/></svg>") 5 5, pointer;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --taskbar-h: calc(38px + var(--safe-bottom));
+      --app-height: 100vh;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
+    html, body {
+      margin: 0; 
       padding: 0;
-    }
-
-    body {
-      background-color: var(--mocha-deep);
-      /* 英文優先套用 Cossette Titre，中文套用 Chocolate Classical Sans */
-      font-family: 'Cossette Titre', 'Chocolate Classical Sans', serif, sans-serif;
-      color: var(--morandi-text);
-      min-height: 100vh;
-      padding: 16px 12px 64px 12px;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    /* 頂部瀏覽器工具列（返回、前進、重整、語言選擇） */
-    .top-browser-bar {
-      background: var(--mocha-card-bg);
-      border: 1px solid var(--mocha-border);
-      border-radius: 8px 8px 0 0;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      color: #ede5dd;
-    }
-
-    .nav-btn {
-      background: #46342b;
-      border: 1px solid var(--mocha-border);
-      color: #ede5dd;
-      padding: 4px 10px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.85rem;
-      transition: background 0.15s;
-    }
-
-    .nav-btn:hover {
-      background: var(--leather-accent);
-    }
-
-    .address-bar {
-      flex: 1;
-      min-width: 200px;
-      background: #1c1410;
-      border: 1px solid var(--mocha-border);
-      border-radius: 4px;
-      color: #cfbeaf;
-      padding: 4px 10px;
-      font-size: 0.85rem;
-      font-family: monospace;
-    }
-
-    .lang-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.85rem;
-    }
-
-    .lang-box select {
-      background: #46342b;
-      color: #ede5dd;
-      border: 1px solid var(--mocha-border);
-      padding: 3px 6px;
-      border-radius: 4px;
-      font-family: inherit;
-      outline: none;
-    }
-
-    /* GitHub Repository 外框主體 */
-    .repo-card {
-      background: var(--morandi-light);
-      border: 1px solid var(--morandi-border);
-      border-top: none;
-      border-radius: 0 0 8px 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      width: 100%; 
+      height: 100%;
+      height: var(--app-height);
       overflow: hidden;
+      position: fixed;
+      inset: 0;
+      background: #7b9cb0;
+      /* 韓文與中英通用經典點陣字體 */
+      font-family: "GulimChe", "DotumChe", "Pixelated MS Sans Serif", "Microsoft Sans Serif", monospace, sans-serif !important;
+      cursor: default;
+      -webkit-transition: background 0.25s ease;
+      transition: background 0.25s ease;
     }
 
-    /* GitHub 檔案列表清單 (Files Table) */
-    .file-table-wrap {
-      background: #ffffff;
-      border-bottom: 1px solid var(--morandi-border);
+    body.in-video-call {
+      background: #000000 !important;
     }
 
-    .file-table-header {
-      background: var(--morandi-gray);
-      padding: 10px 16px;
-      font-size: 0.88rem;
-      color: var(--morandi-sub);
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--morandi-border);
+    .barn-chip, .clickable-barn-hover {
+      cursor: var(--soft-star-cursor) !important;
     }
 
-    .file-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 16px;
-      font-size: 0.9rem;
-      border-bottom: 1px solid var(--morandi-gray);
-      text-decoration: none;
-      color: var(--morandi-text);
-      transition: background 0.15s;
+    button, a, .start-menu li {
+      font-family: "GulimChe", "DotumChe", "Pixelated MS Sans Serif", "Microsoft Sans Serif", monospace, sans-serif !important;
     }
 
-    .file-row:last-child {
-      border-bottom: none;
-    }
-
-    .file-row:hover {
-      background: #f7efe6;
-      color: var(--leather-accent);
-    }
-
-    .file-name {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 600;
-    }
-
-    .file-commit {
-      color: var(--morandi-sub);
-      font-size: 0.82rem;
-    }
-
-    /* GitHub README 閱讀檢視區域 */
-    .readme-wrapper {
-      padding: 24px;
-    }
-
-    .readme-tabs-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--morandi-border);
-      padding-bottom: 8px;
-      margin-bottom: 20px;
-    }
-
-    .readme-tabs-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--morandi-text);
-    }
-
-    .readme-tab-active {
-      border-bottom: 2px solid var(--leather-accent);
-      padding-bottom: 8px;
-      margin-bottom: -9px;
-      color: var(--leather-accent);
-    }
-
-    /* 管理員專用橫幅 */
-    .admin-banner {
+    /* 頂部管理列 */
+    .top-bar-wrapper {
+      position: absolute;
+      top: max(6px, var(--safe-top));
+      left: max(6px, var(--safe-left));
+      right: max(6px, var(--safe-right));
+      z-index: 100;
       display: none;
-      background: #f7eee4;
-      border: 1px dashed var(--leather-accent);
-      border-radius: 6px;
-      padding: 10px 14px;
-      margin-bottom: 20px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* WINTER 桌機核心展示卡片 (Hero Banner) */
-    .hero-banner {
-      background: linear-gradient(135deg, #3d2c23 0%, #291c16 100%);
-      color: #faf5ef;
-      border-radius: 8px;
-      padding: 24px;
-      margin-bottom: 30px;
-      border: 1px solid var(--mocha-border);
-      display: flex;
       flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    }
-
-    .hero-tag {
-      background: var(--leather-accent);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: bold;
-      padding: 3px 8px;
-      border-radius: 4px;
-      width: fit-content;
-      letter-spacing: 0.5px;
-    }
-
-    .hero-title {
-      font-size: 1.55rem;
-      letter-spacing: 0.5px;
-    }
-
-    .hero-desc {
-      font-size: 0.92rem;
-      line-height: 1.6;
-      color: #e2d4c5;
-    }
-
-    .btn-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--leather-accent);
-      color: #ffffff;
-      padding: 8px 18px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: bold;
-      align-self: flex-start;
-      margin-top: 6px;
-      transition: background 0.15s;
-    }
-
-    .btn-action:hover {
-      background: var(--leather-hover);
-    }
-
-    /* 資訊框格群 (生咖資訊、應援物、LuckyDraw 與動態新增框格) */
-    .section-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--morandi-border);
-      padding-bottom: 8px;
-    }
-
-    .section-title {
-      font-size: 1.25rem;
-      color: var(--morandi-text);
-      font-weight: 700;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
-    /* 個別框格 Card */
-    .info-card {
-      background: #ffffff;
-      border: 1px solid var(--morandi-border);
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-      position: relative;
-    }
-
-    .info-card-header {
-      background: var(--morandi-gray);
-      padding: 10px 14px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--morandi-text);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--morandi-border);
-    }
-
-    .delete-card-btn {
-      display: none;
-      background: #8b3a3a;
-      color: #fff;
+      background: transparent;
       border: none;
-      border-radius: 4px;
-      padding: 2px 6px;
-      font-size: 0.75rem;
-      cursor: pointer;
+      pointer-events: none;
+    }
+    body.admin-mode .top-bar-wrapper {
+      display: -webkit-flex !important;
+      display: flex !important;
+      background: #c0c0c0;
+      border: 2px outset #fff;
+      padding: 3px;
+      box-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+      pointer-events: auto;
     }
 
-    /* 多圖輪播相框容器 */
-    .carousel-wrap {
-      position: relative;
-      width: 100%;
-      height: 220px;
-      background: #19120e;
+    .top-actions-viewport {
+      display: -webkit-flex;
+      display: flex; 
+      gap: 4px; 
+      overflow-x: auto; 
+      white-space: nowrap; 
+      pointer-events: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .top-actions-viewport button, .top-actions-viewport span {
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0; 
+      font-size: 11px; 
+      padding: 2px 6px; 
+      cursor: pointer; 
+      height: 25px;
+    }
+
+    .admin-only { display: none !important; }
+    body.admin-mode .admin-only { 
+      display: -webkit-inline-flex !important; 
+      display: inline-flex !important; 
+    }
+
+    /* 主舞台區 */
+    .app-container {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      bottom: var(--taskbar-h);
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .ranch-header {
+      position: absolute;
+      top: calc(38px + var(--safe-top)); 
+      left: 0; right: 0;
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .ranch-header h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 3px;
+      color: #fff3b0;
+      text-shadow: 2px 2px 0px #4d2e18, 0 0 10px rgba(0,0,0,0.5);
+      font-family: "Courier New", monospace, sans-serif;
+    }
+    @media (max-width: 768px) {
+      .ranch-header h2 {
+        font-size: 27px !important;
+        letter-spacing: 3.5px;
+        text-shadow: 2.5px 2.5px 0px #4d2e18, 0 0 12px rgba(0,0,0,0.6);
+      }
+    }
+    .ranch-header p {
+      margin: 3px 0 0;
+      font-size: 11px;
+      color: #ffe3a8;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 0px #000;
+    }
+
+    /* 地板提示文字 */
+    .floor-prompt-text {
+      position: absolute;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      transform: translateX(-50%);
+      display: -webkit-flex;
       display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
       align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      font-family: "Pixelated MS Sans Serif", "MS Sans Serif", "Microsoft Sans Serif", monospace !important;
+      font-weight: bold;
+      font-size: 15px;
+      line-height: 1.35;
+      letter-spacing: 1.5px;
+      color: #ffe066 !important;
+      text-shadow: 2px 1px 0px #3a1e0b, -1px -1px 0px #3a1e0b, 1px -1px 0px #3a1e0b, -1px 1px 0px #3a1e0b;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 15;
+      -webkit-animation: retroBlink 1.4s infinite ease-in-out;
+      animation: retroBlink 1.4s infinite ease-in-out;
+    }
+    @media (max-width: 768px) {
+      .floor-prompt-text {
+        font-size: 13px;
+        letter-spacing: 1px;
+        gap: 3px;
+      }
+    }
+    @-webkit-keyframes retroBlink {
+      0%, 100% { opacity: 1; -webkit-transform: translateX(-50%) scale(1); transform: translateX(-50%) scale(1); }
+      50% { opacity: 0.35; -webkit-transform: translateX(-50%) scale(0.98); transform: translateX(-50%) scale(0.98); }
+    }
+    @keyframes retroBlink {
+      0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+      50% { opacity: 0.35; transform: translateX(-50%) scale(0.98); }
+    }
+
+    .ranch-canvas-wrap {
+      -webkit-flex: 1;
+      flex: 1; 
+      width: 100%; 
+      height: 100%;
+      position: relative;
+    }
+    #ranchCanvas {
+      width: 100%; height: 100%; display: block;
+    }
+
+    /* 視訊分割容器：方案 A 滿版自適應（iMac 寬螢幕左右並排，手機上下並排） */
+    .video-chat-container {
+      position: absolute;
+      top: max(6px, var(--safe-top));
+      left: max(6px, var(--safe-left)); 
+      right: max(6px, var(--safe-right));
+      bottom: 42px;
+      background: #000000 !important;
+      z-index: 25;
+      padding: 6px;
+      gap: 6px;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      -webkit-transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease;
+    }
+    .video-chat-container.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    @media (max-width: 768px) {
+      .video-chat-container {
+        top: max(4px, var(--safe-top));
+        bottom: 38px;
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+
+    /* 視窗框：低飽和咖啡棕色 */
+    .video-win {
+      position: relative;
+      background: #8c705f;
+      border: 2px outset #c7b299;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 0;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+    .video-win-header {
+      background: linear-gradient(90deg, #5c4033, #8b6b55);
+      color: #fff4e0;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 3px 6px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      letter-spacing: 0.5px;
+    }
+    .video-win-body {
+      position: relative;
+      -webkit-flex: 1;
+      flex: 1; 
+      width: auto; 
+      height: auto;
+      min-width: 0;
+      min-height: 0;
+      background: #000;
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      -webkit-justify-content: center;
       justify-content: center;
       overflow: hidden;
+      border: 2px inset #503d32;
+      margin: 2px;
     }
 
-    .carousel-wrap img {
+    .video-viewport-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-element-wrapper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      -webkit-transform-origin: center center;
+      transform-origin: center center;
+    }
+    
+    /* 方案 A：滿版自適應影片樣式（由 JS 動態依據容器寬高比精確計算覆蓋尺寸，消除左右或上下黑邊） */
+    .video-element-wrapper iframe {
+      position: absolute !important;
+      top: 50% !important;
+      left: 50% !important;
+      -webkit-transform: translate(-50%, -50%) !important;
+      transform: translate(-50%, -50%) !important;
+      border: none !important;
+      display: none;
+      max-width: none !important;
+      max-height: none !important;
+    }
+    .video-element-wrapper iframe.active-video {
+      display: block !important;
+    }
+    .video-element-wrapper video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center center;
+      border: none;
     }
 
-    .carousel-nav {
+    /* 統一大小連線中遮罩：持續 5.4 秒 */
+    .fixed-connecting-shield {
       position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(37, 27, 22, 0.8);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      width: 30px;
-      height: 36px;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 60;
+      background: #000000;
+      display: -webkit-flex;
       display: flex;
+      -webkit-align-items: center;
       align-items: center;
+      -webkit-justify-content: center;
       justify-content: center;
-      cursor: pointer;
-      font-size: 13px;
-      user-select: none;
-      transition: background 0.15s;
+      color: #ffe9c2;
+      font-size: 13px !important;
+      font-weight: bold;
+      letter-spacing: 2px;
+      pointer-events: auto;
+      -webkit-transition: opacity 0.4s ease;
+      transition: opacity 0.4s ease;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .fixed-connecting-shield.active {
+      opacity: 1;
+      visibility: visible;
     }
 
-    .carousel-nav:hover {
-      background: var(--leather-accent);
-    }
-
-    .carousel-prev { left: 6px; border-radius: 4px 0 0 4px; }
-    .carousel-next { right: 6px; border-radius: 0 4px 4px 0; }
-
-    .carousel-indicator {
+    /* 通話結束遮罩（覆蓋所有 YouTube 結尾符號與推薦影片） */
+    .call-ended-shield {
       position: absolute;
-      bottom: 6px;
-      right: 6px;
-      background: rgba(0, 0, 0, 0.7);
-      color: #fff;
-      font-size: 0.72rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      letter-spacing: 0.5px;
-    }
-
-    .img-edit-prompt {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      background: rgba(37, 27, 22, 0.85);
-      color: #ffd54f;
-      font-size: 0.7rem;
-      padding: 3px 6px;
-      border-radius: 3px;
-      display: none;
-      cursor: pointer;
-    }
-
-    .info-card-text {
-      background: #fdfbf7;
-      padding: 14px;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: var(--morandi-text);
-      min-height: 110px;
-      white-space: pre-wrap;
-      border: 1px dashed transparent;
-      outline: none;
-    }
-
-    .editing-active {
-      border: 1px dashed var(--leather-accent) !important;
-      background: #fff9e6 !important;
-    }
-
-    /* 底部 Start 工作列 (Taskbar) */
-    .taskbar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 42px;
-      background: var(--mocha-card-bg);
-      border-top: 1px solid var(--mocha-border);
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 55;
+      background: #0a0a0a;
+      display: -webkit-flex;
       display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
       align-items: center;
-      justify-content: space-between;
-      padding: 0 14px;
-      z-index: 9999;
-      color: #f7f3ee;
-    }
-
-    .taskbar-btn {
-      background: #46342b;
-      border: 1px solid var(--mocha-border);
-      color: #ede5dd;
-      padding: 4px 12px;
-      border-radius: 4px;
-      font-size: 0.88rem;
-      font-weight: 700;
+      -webkit-justify-content: center;
+      justify-content: center;
+      gap: 12px;
+      color: #ffe9c2;
+      opacity: 0;
+      visibility: hidden;
+      -webkit-transition: opacity 0.3s ease;
+      transition: opacity 0.3s ease;
       cursor: pointer;
-      display: inline-flex;
+    }
+    .call-ended-shield.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .call-ended-badge {
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      color: #ffb8b8;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
       align-items: center;
       gap: 6px;
+    }
+    .call-replay-btn {
+      font-size: 11px;
+      padding: 4px 12px;
       font-family: inherit;
-    }
-
-    .taskbar-btn:hover {
-      background: var(--leather-accent);
-    }
-
-    /* 點擊 Start 向上展開的選單 */
-    .start-menu {
-      display: none;
-      position: fixed;
-      bottom: 48px;
-      left: 14px;
-      background: var(--morandi-light);
-      border: 1px solid var(--mocha-border);
-      border-radius: 6px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      width: 250px;
-      overflow: hidden;
-      z-index: 10000;
-    }
-
-    .start-menu-header {
-      background: var(--mocha-card-bg);
-      color: #fff;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      border-bottom: 1px solid var(--mocha-border);
-    }
-
-    .start-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      color: var(--morandi-text);
-      text-decoration: none;
-      font-size: 0.9rem;
       cursor: pointer;
-      border-bottom: 1px solid #ebdcd0;
-      transition: background 0.15s;
+      background: #c0c0c0;
+      border: 2px outset #fff;
+      font-weight: bold;
+    }
+    .call-replay-btn:active {
+      border: 2px inset #fff;
     }
 
-    .start-item:last-child {
-      border-bottom: none;
+    .yt-pointer-guard {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 50;
+      background: transparent;
+      cursor: default;
     }
 
-    .start-item:hover {
-      background: #f2e7dc;
-      color: var(--leather-accent);
+    /* 本機前鏡頭畫面：改為置中構圖，避免手機直拿時把臉往上推只看到額頭 */
+    .mirror-cam { 
+      -webkit-transform: scaleX(-1);
+      transform: scaleX(-1); 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+      object-position: center center;
+    }
+    @media (max-width: 768px) {
+      .mirror-cam {
+        object-position: center 45%;
+      }
     }
 
-    .taskbar-right {
+    .cam-hint {
+      position: absolute; font-size: 11px; color: #aaa; text-align: center; padding: 8px;
+    }
+
+    /* 底部房子按鍵列 */
+    .barn-selector-bar {
+      position: absolute;
+      bottom: 6px; left: 0; right: 0;
+      height: 32px;
+      display: -webkit-flex;
       display: flex;
+      -webkit-align-items: center;
       align-items: center;
-      gap: 14px;
-      font-size: 0.85rem;
+      -webkit-justify-content: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 10px;
+      overflow-x: auto;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .barn-chip {
+      pointer-events: auto;
+      background: rgba(84, 46, 21, 0.85) !important;
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      border: 1.5px solid #d4a373 !important;
+      color: #fff3b0 !important;
+      border-radius: 14px !important;
+      padding: 3px 12px !important;
+      font-size: 11px !important;
+      font-weight: bold;
+      display: -webkit-inline-flex;
+      display: inline-flex;
+      -webkit-align-items: center;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      -webkit-transition: all 0.2s ease;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      font-family: "Pixelated MS Sans Serif", "Courier New", monospace, sans-serif !important;
+    }
+    .barn-chip.korean-chip {
+      font-family: "GulimChe", "DotumChe", "Pixelated MS Sans Serif", monospace, sans-serif !important;
+    }
+    .barn-chip:hover {
+      background: #a45d2d !important;
+      color: #fff !important;
+      border-color: #ffe3a8 !important;
+    }
+    .barn-chip.active {
+      background: #6f3b19 !important;
+      border-color: #ffd700 !important;
+      color: #ffff80 !important;
+    }
+    .barn-icon-svg {
+      width: 14px;
+      height: 14px;
+      display: inline-block;
+      vertical-align: middle;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
     }
 
-    @media (max-width: 600px) {
-      body { padding: 8px 6px 50px 6px; }
-      .top-browser-bar { font-size: 0.8rem; }
-      .file-commit { display: none; }
+    /* 彈窗樣式 */
+    .modal-win {
+      display: none; position: fixed; top: 50%; left: 50%;
+      -webkit-transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%);
+      width: 350px; max-width: 92vw; max-height: 85vh; overflow-y: auto; z-index: 9999;
+      box-shadow: 3px 3px 14px rgba(0,0,0,0.75);
+      background: #c0c0c0; border: 2px outset #fff;
+    }
+    .slider-row {
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      margin-bottom: 7px; font-size: 11px;
+    }
+    .slider-row input[type="range"] { width: 130px; }
+    .slider-row input[type="number"], .slider-row input[type="text"] { width: 95px; font-size: 11px; padding: 2px; }
+
+    /* 工作列 */
+    .taskbar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      height: var(--taskbar-h); min-height: 38px;
+      background: #c0c0c0; border-top: 2px solid #fff;
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: flex-start;
+      align-items: flex-start; 
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding-top: 4px;
+      padding-left: max(8px, var(--safe-left));
+      padding-right: max(14px, var(--safe-right));
+      padding-bottom: max(6px, var(--safe-bottom));
+      z-index: 2500;
+    }
+    .taskbar-left { 
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      gap: 4px; 
+      overflow-x: auto; 
+      -webkit-flex: 1;
+      flex: 1; 
+    }
+    .taskbar-right { 
+      font-size: 11px; 
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      padding-left: 8px; 
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0; 
+      height: 26px; 
+    }
+    .taskbar-right a { color: #000; text-decoration: none; font-weight: bold; border-bottom: 1px dotted #555; }
+
+    /* 開始選單 */
+    .start-menu {
+      position: fixed; bottom: var(--taskbar-h); left: max(6px, var(--safe-left));
+      width: 265px; background: #c0c0c0; border: 2px outset #fff;
+      box-shadow: 3px 3px 12px rgba(0,0,0,0.5); display: none; z-index: 3000; padding: 3px;
+    }
+    .start-menu-banner {
+      background: linear-gradient(180deg, #5c4033, #8b6b55);
+      color: #fff; font-weight: bold; padding: 8px 10px; font-size: 13px; margin-bottom: 4px;
+      letter-spacing: 1px;
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      gap: 8px;
+    }
+    .start-menu-banner img {
+      width: 22px; height: 22px; border-radius: 3px; object-fit: cover;
+    }
+    .start-menu ul { list-style: none; margin: 0; padding: 0; }
+    .start-menu li {
+      padding: 7px 10px; font-size: 12px; 
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      gap: 9px; cursor: pointer;
+    }
+    .start-menu li:hover { background: #5c4033; color: #fff; }
+    .start-menu a { 
+      color: inherit; text-decoration: none; 
+      display: -webkit-flex;
+      display: flex; 
+      -webkit-align-items: center;
+      align-items: center; 
+      gap: 9px; width: 100%; 
+    }
+    .menu-custom-icon {
+      width: 19px;
+      height: 19px;
+      object-fit: contain;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      vertical-align: middle;
     }
   </style>
 </head>
-<body>
+<body onclick="handleGlobalClick(event)">
 
-  <div class="container">
-    <!-- 頂部瀏覽器模擬控制列 -->
-    <div class="top-browser-bar">
-      <button class="nav-btn" onclick="history.back()" title="Back">◀ <span id="txt-back">後退</span></button>
-      <button class="nav-btn" onclick="history.forward()" title="Forward"><span id="txt-forward">前進</span> ▶</button>
-      <button class="nav-btn" onclick="location.reload()" title="Reload">↻ <span id="txt-reload">重新整理</span></button>
-      <div class="address-bar">https://u11150003-arch.github.io/winter-bday-info/</div>
-      
-      <!-- 語言切換選單 (預設繁中) -->
-      <div class="lang-box">
-        <label for="lang-select">🌐</label>
-        <select id="lang-select" onchange="changeLanguage(this.value)">
-          <option value="zh-TW" selected>繁體中文</option>
-          <option value="en">English</option>
-          <option value="ko">한국어</option>
-          <option value="ja">日本語</option>
-        </select>
+  <!-- 頂部管理工具列 -->
+  <div class="top-bar-wrapper" id="topBarWrapper">
+    <div class="top-actions-viewport" id="topActionsViewport">
+      <button onclick="toggleAdmin(event)">🔓 退出管理</button>
+      <button class="admin-only" style="background:#fff2b2; font-weight:bold;" onclick="openAdjustModal()">🔍 調視訊畫面/秒數</button>
+      <button class="admin-only" onclick="openEnvironmentModal()">🏞️ 天空地表/地平線</button>
+      <button class="admin-only" onclick="openCharactersModal()">🐶🐴 角色外觀與尺寸</button>
+      <button class="admin-only" onclick="openCustomPropsModal()">🌵 自訂物件/仙人掌</button>
+      <button class="admin-only" onclick="editCurrentBarnPrompt()">✏️ 編輯當前房子</button>
+      <button class="admin-only" style="background:#000080; color:#fff; font-weight:bold;" onclick="exportRanchState()">💾 永久儲存代碼</button>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <div class="ranch-header" id="ranchHeader">
+      <h2>WINTER WILDWEST</h2>
+      <p>KNOCK AND SEE WHO ANSWERS</p>
+    </div>
+
+    <!-- 西部荒野 Canvas 與提示語 -->
+    <div class="ranch-canvas-wrap" id="ranchCanvasWrap">
+      <canvas id="ranchCanvas"></canvas>
+      <div class="floor-prompt-text" id="floorPrompt">
+        <span>Open the door</span>
+        <span>See who's waiting for you 🚪</span>
       </div>
     </div>
 
-    <!-- 主卡片 (GitHub Repo 風格) -->
-    <div class="repo-card">
-      
-      <!-- 仿 GitHub 倉庫檔案列表（點擊均在新分頁開啟） -->
-      <div class="file-table-wrap">
-        <div class="file-table-header">
-          <span>📁 u11150003-arch / winter-bday-info</span>
-          <span style="font-weight: normal;">Latest Project Update</span>
+    <!-- 視訊通話分割容器 -->
+    <div class="video-chat-container" id="videoChatContainer">
+      <div class="video-win">
+        <div class="video-win-header">
+          <span id="winterVideoTitle">🤠 WINTER</span>
+          <span style="font-size:10px; color:#a2ffb3;">LIVE REC ●</span>
         </div>
-        
-        <!-- WINTER 桌機 (最重要) -->
-        <a href="https://u11150003-arch.github.io/2027-winter-bday-desktop/" target="_blank" rel="noopener noreferrer" class="file-row">
-          <span class="file-name">💻 <b id="txt-file-desktop">winter-desktop-os</b></span>
-          <span class="file-commit" id="txt-commit-desktop">整合全部生咖、抽卡、應援物與互動網頁 ↗</span>
-        </a>
-
-        <!-- 生咖預約 (次重要) -->
-        <a href="https://wintertst0101.netlify.app/" target="_blank" rel="noopener noreferrer" class="file-row">
-          <span class="file-name">🎟️ <b id="txt-file-res">cafe-reservation</b></span>
-          <span class="file-commit" id="txt-commit-res">生咖場次預約系統 ↗</span>
-        </a>
-
-        <!-- CD Player -->
-        <a href="https://u11150003-arch.github.io/winter-cd-player/" target="_blank" rel="noopener noreferrer" class="file-row">
-          <span class="file-name">💿 <b id="txt-file-cd">winter-cd-player</b></span>
-          <span class="file-commit" id="txt-commit-cd">復古隨身聽音樂 CD 互動網頁 ↗</span>
-        </a>
-
-        <!-- WILDWEST -->
-        <a href="https://u11150003-arch.github.io/winter-wildwest/" target="_blank" rel="noopener noreferrer" class="file-row">
-          <span class="file-name">🤠 <b id="txt-file-west">winter-wildwest</b></span>
-          <span class="file-commit" id="txt-commit-west">西部荒野主題視訊互動網頁 ↗</span>
-        </a>
+        <div class="video-win-body">
+          <div class="video-viewport-box" id="winterViewportBox">
+            <div class="video-element-wrapper" id="winterVideoWrapper">
+              <iframe id="iframe_barn_winter" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+              <iframe id="iframe_barn_pponyo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+              <iframe id="iframe_barn_minjeong" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+              <video id="winterVideoDirect" style="width:100%; height:100%; display:none;" autoplay playsinline webkit-playsinline></video>
+              <div class="yt-pointer-guard"></div>
+            </div>
+            <!-- 連線中遮罩 (5.4s) -->
+            <div class="fixed-connecting-shield" id="connectingShield">⭐️ 連線中...</div>
+            <!-- 通話播畢遮罩：完全覆蓋 YouTube 符號與頻道推薦資訊 -->
+            <div class="call-ended-shield" id="callEndedShield" onclick="replayCurrentVideo(event)">
+              <div class="call-ended-badge">🔴 CALL ENDED</div>
+              <button type="button" class="call-replay-btn">🔄 重新通話</button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- README 檢視視窗 -->
-      <div class="readme-wrapper">
-        <div class="readme-tabs-header">
-          <div class="readme-tabs-left">
-            <span class="readme-tab-active">📖 README.md</span>
-            <span style="font-size: 0.85rem; font-weight: normal; color: var(--morandi-sub);">| WINTER BDAY PROJECT</span>
-          </div>
+      <div class="video-win">
+        <div class="video-win-header">
+          <span>👤 YOU (LOCAL CAMERA)</span>
+          <button type="button" style="font-size:9px; padding:0 4px;" onclick="initUserWebcam()">重啟鏡頭</button>
         </div>
-
-        <!-- 管理員模式控制列 (預設隱藏) -->
-        <div id="admin-banner" class="admin-banner">
-          <div>
-            <strong>🛠️ 管理員模式已開啟 (Admin Mode Enabled)</strong>
-            <p style="font-size: 0.8rem; color: #5d4037;">點擊文字即可編輯；點擊相片左上角可更換或新增多張圖片網址。</p>
-          </div>
-          <div style="display:flex; gap: 8px; flex-wrap: wrap;">
-            <button class="nav-btn" onclick="addNewCard()">➕ <span id="txt-add-card">新增資訊框格</span></button>
-            <button class="nav-btn" onclick="saveData()">💾 <span id="txt-save">儲存變更</span></button>
-            <button class="nav-btn" onclick="resetData()">↺ <span id="txt-reset">還原預設</span></button>
-            <button class="nav-btn" onclick="exitAdmin()">✕ <span id="txt-exit">退出</span></button>
-          </div>
+        <div class="video-win-body">
+          <div class="cam-hint" id="camHint">正在連線鏡頭...<br>若跳出詢問請點選「允許」</div>
+          <video id="userCamVideo" class="mirror-cam" autoplay playsinline webkit-playsinline muted></video>
         </div>
+      </div>
+    </div>
 
-        <!-- 主打焦點卡片：WINTER 虛擬桌機系統 -->
-        <div class="hero-banner">
-          <span class="hero-tag">FEATURED PORTAL</span>
-          <h2 class="hero-title" id="txt-hero-title">WINTER 虛擬桌機整合系統</h2>
-          <p class="hero-desc" id="txt-hero-desc">
-            最核心的整合入口！包含生咖預約、生咖資訊、基本應援周邊、LuckyDraw 抽卡、以及各項互動式網頁，可點擊桌機資料夾深入探索。
-          </p>
-          <a href="https://u11150003-arch.github.io/2027-winter-bday-desktop/" target="_blank" rel="noopener noreferrer" class="btn-action">
-            <span id="txt-hero-btn">進入桌機系統 ↗</span>
-          </a>
-        </div>
+    <div class="barn-selector-bar" id="barnSelectorBar"></div>
+  </div>
 
-        <!-- 圖文展示卡片群 (生咖資訊 / 基本應援物 / LuckyDraw / 自訂框格) -->
-        <div class="section-bar">
-          <div class="section-title" id="txt-sec-title">📍 生咖活動圖文專區</div>
-        </div>
-
-        <div class="cards-grid" id="cards-container">
-          <!-- 框格內容由 JavaScript 根據儲存資料動態渲染 -->
-        </div>
-
+  <!-- 1. 視訊微調面板 -->
+  <div class="window modal-win" id="adjustModal" onclick="event.stopPropagation()">
+    <div class="title-bar">
+      <div class="title-bar-text" id="adjustModalTitle">🔍 調視訊畫面與段落秒數</div>
+      <div class="title-bar-controls"><button aria-label="Close" onclick="closeModal('adjustModal')"></button></div>
+    </div>
+    <div class="window-body">
+      <div class="slider-row">
+        <span>畫面縮放:</span>
+        <input type="range" id="adjustScale" min="50" max="250" value="100" oninput="applyLiveAdjust()">
+        <span id="adjustScaleVal">100%</span>
+      </div>
+      <div class="slider-row">
+        <span>水平位置 (X):</span>
+        <input type="range" id="adjustPosX" min="0" max="100" value="50" oninput="applyLiveAdjust()">
+        <span id="adjustPosXVal">50%</span>
+      </div>
+      <div class="slider-row">
+        <span>垂直位置 (Y):</span>
+        <input type="range" id="adjustPosY" min="0" max="100" value="50" oninput="applyLiveAdjust()">
+        <span id="adjustPosYVal">50%</span>
+      </div>
+      <div class="slider-row">
+        <span>起始秒數:</span>
+        <input type="number" id="adjustStartTime" min="0" value="0" oninput="applyLiveAdjust()">
+      </div>
+      <div class="slider-row">
+        <span>結束秒數 (0為無限制):</span>
+        <input type="number" id="adjustEndTime" min="0" value="0" oninput="applyLiveAdjust()">
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:10px;">
+        <button type="button" onclick="resetLiveAdjust()">重置預設</button>
+        <button type="button" style="font-weight:bold; background:#000080; color:#fff;" onclick="saveAndCloseAdjust()">完成並儲存</button>
       </div>
     </div>
   </div>
 
-  <!-- 底部 Start 工作列 -->
-  <div class="taskbar">
-    <div style="position: relative;">
-      <button class="taskbar-btn" onclick="toggleStartMenu()">
-        ⭐ Start
-      </button>
-      
-      <!-- Start 選單 (點擊展開跳轉) -->
-      <div id="start-menu" class="start-menu">
-        <div class="start-menu-header">WINTER PORTAL</div>
-        <a href="https://wintertst0101.netlify.app/" target="_blank" rel="noopener noreferrer" class="start-item">
-          🎟️ 生咖預約 (Reservation) ↗
-        </a>
-        <a href="https://u11150003-arch.github.io/2027-winter-bday-desktop/" target="_blank" rel="noopener noreferrer" class="start-item">
-          💻 WINTER 桌機系統 ↗
-        </a>
-        <div class="start-item" onclick="promptAdminLogin(); toggleStartMenu();">
-          🔑 管理員模式
-        </div>
+  <!-- 2. 環境與天地比例調整面板 -->
+  <div class="window modal-win" id="envModal" onclick="event.stopPropagation()">
+    <div class="title-bar">
+      <div class="title-bar-text">🏞️ 天空地表比例調整</div>
+      <div class="title-bar-controls"><button aria-label="Close" onclick="closeModal('envModal')"></button></div>
+    </div>
+    <div class="window-body">
+      <div class="slider-row">
+        <span>地平線高低比例:</span>
+        <input type="range" id="horizonRatio" min="40" max="85" value="67" oninput="updateEnvSettings()">
+        <span id="horizonRatioVal">67%</span>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+        <button type="button" style="font-weight:bold; background:#000080; color:#fff;" onclick="saveRanchState(); closeModal('envModal');">確認儲存</button>
       </div>
     </div>
+  </div>
 
-    <!-- 右側版權宣告與管理員登入入口（不顯示密碼） -->
+  <!-- 3. 角色外觀與尺寸面板 -->
+  <div class="window modal-win" id="charModal" onclick="event.stopPropagation()">
+    <div class="title-bar">
+      <div class="title-bar-text">🐶🐴 角色外觀與尺寸設定</div>
+      <div class="title-bar-controls"><button aria-label="Close" onclick="closeModal('charModal')"></button></div>
+    </div>
+    <div class="window-body">
+      <div style="font-size:11px; font-weight:bold; margin-bottom:4px;">🐶 小狗設置</div>
+      <div class="slider-row"><span>圖片網址:</span><input type="text" id="dogImgInput" onchange="updateCharSettings()"></div>
+      <div class="slider-row"><span>大小比例:</span><input type="range" id="dogSizeScale" min="50" max="250" value="130" oninput="updateCharSettings()"><span id="dogSizeScaleVal">130%</span></div>
+      <hr style="margin:6px 0;">
+      <div style="font-size:11px; font-weight:bold; margin-bottom:4px;">🐴 小馬設置</div>
+      <div class="slider-row"><span>圖片網址:</span><input type="text" id="horseImgInput" onchange="updateCharSettings()"></div>
+      <div class="slider-row"><span>大小比例:</span><input type="range" id="horseSizeScale" min="50" max="250" value="115" oninput="updateCharSettings()"><span id="horseSizeScaleVal">115%</span></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+        <button type="button" style="font-weight:bold; background:#000080; color:#fff;" onclick="saveRanchState(); closeModal('charModal');">確認儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 自訂物件面板 -->
+  <div class="window modal-win" id="propsModal" onclick="event.stopPropagation()">
+    <div class="title-bar">
+      <div class="title-bar-text">🌵 自訂物件與仙人掌管理</div>
+      <div class="title-bar-controls"><button aria-label="Close" onclick="closeModal('propsModal')"></button></div>
+    </div>
+    <div class="window-body">
+      <div id="propsListContainer" style="max-height:180px; overflow-y:auto; border:1px inset #fff; padding:4px; margin-bottom:8px; background:#fff;"></div>
+      <button type="button" onclick="addNewCustomProp()" style="font-size:11px; width:100%; margin-bottom:6px;">➕ 新增仙人掌/物件</button>
+      <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+        <button type="button" style="font-weight:bold; background:#000080; color:#fff;" onclick="saveRanchState(); closeModal('propsModal');">確認儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 開始選單 -->
+  <div id="startMenu" class="start-menu" onclick="event.stopPropagation()">
+    <div class="start-menu-banner">
+      <img src="https://raw.githubusercontent.com/u11150003-arch/winter-wildwest/main/Pponyohat.png" alt="Pponyo">
+      <span>WINTER WILDWEST</span>
+    </div>
+    <ul>
+      <li onclick="returnToRanchMap(); toggleStartMenu(event);">
+        <img class="menu-custom-icon" src="https://raw.githubusercontent.com/u11150003-arch/winter-wildwest/main/Pponyohat.png" alt="Pponyo Dog">
+        <strong>1. 返回視訊主頁</strong>
+      </li>
+      <li>
+        <a href="https://winterplaylist.netlify.app">
+          <svg class="menu-custom-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="10" fill="#e3edf2" stroke="#222" stroke-width="1.4"/>
+            <path d="M12 2C17.5 2 22 6.5 22 12" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+            <path d="M2 12C2 17.5 6.5 22 12 22" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+            <circle cx="12" cy="12" r="7.5" stroke="#90a4ae" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <circle cx="12" cy="12" r="3.2" fill="#78909c" stroke="#222" stroke-width="1.2"/>
+            <circle cx="12" cy="12" r="1.3" fill="#ffffff"/>
+            <polygon points="10,8.5 15.5,12 10,15.5" fill="#455a64"/>
+          </svg>
+          <strong>2. 前往 WINTER PLAYLIST</strong>
+        </a>
+      </li>
+      <li>
+        <a href="https://u11150003-arch.github.io/2027-winter-bday-desktop/">
+          <svg class="menu-custom-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="3" width="20" height="14" rx="1.5" fill="#dcd8cf" stroke="#222" stroke-width="1.4"/>
+            <rect x="4.5" y="5.5" width="15" height="9" fill="#008080" stroke="#777" stroke-width="1"/>
+            <rect x="6" y="7" width="4.5" height="2.5" fill="#ffffff" opacity="0.45"/>
+            <rect x="9.5" y="17" width="5" height="2.5" fill="#b0aba0" stroke="#222" stroke-width="1.2"/>
+            <path d="M5.5 20.5H18.5" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <strong>3. 回到原始 Desktop 網頁</strong>
+        </a>
+      </li>
+      <hr style="margin:4px 0; border:none; border-top:1px solid #7f9db9;">
+      <li onclick="toggleAdmin(event); toggleStartMenu(event);">
+        <svg class="menu-custom-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="3.2" fill="#777"/>
+          <path d="M12 2V4.5M12 19.5V22M2 12H4.5M19.5 12H22M4.93 4.93L6.7 6.7M17.3 17.3L19.07 19.07M4.93 19.07L6.7 17.3M17.3 6.7L19.07 4.93" stroke="#444" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        切換管理員模式
+      </li>
+    </ul>
+  </div>
+
+  <!-- 工作列 -->
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <button type="button" onclick="toggleStartMenu(event)" style="font-weight:bold; display:flex; align-items:center; gap:6px; height:26px; padding:0 8px;">
+        <img src="https://raw.githubusercontent.com/u11150003-arch/winter-wildwest/main/Pponyohat.png" style="width:16px; height:16px; object-fit:cover; border-radius:2px;" alt="dog">
+        <span>WINTER</span>
+      </button>
+    </div>
     <div class="taskbar-right">
-      <span style="cursor: pointer; opacity: 0.85;" onclick="promptAdminLogin()" title="Admin Login">🔑 管理員模式</span>
-      <span>© : winter_tst</span>
+      <a href="https://www.instagram.com/winter_tst" target="_blank">© : winter_tst</a>
     </div>
   </div>
 
   <script>
-    // 預設卡片資料（支援多張相片）
-    const defaultCards = [
-      {
-        id: 'card-cafe',
-        title: '📍 生咖資訊 (Cafe Info)',
-        images: [
-          'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80'
-        ],
-        text: `【活動地點】台北市某某咖啡廳\n【活動日期】2027.01.01 - 01.03\n【營業時間】11:00 - 19:00\n【入場須知】低消一杯飲品，請遵守現場工作人員動線引導。`
-      },
-      {
-        id: 'card-goods',
-        title: '🎁 基本應援物 (Special Gifts)',
-        images: [
-          'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80'
-        ],
-        text: `【基本特典包含】\n• 紀念紙杯套 x 1\n• Winter 限定明信片組 (2款入)\n• 拍立得透卡 x 1\n• 隨身貼紙包 (全5款隨機2款)\n*每日數量有限，發完為止。`
-      },
-      {
-        id: 'card-draw',
-        title: '⭐ LuckyDraw (抽卡活動)',
-        images: [
-          'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80'
-        ],
-        text: `【幸運抽卡規則】\n• 凡消費限定套餐即可獲得 1 次抽獎機會。\n• 特賞：未公開拍立得相片\n• 一等賞：冬日壓克力立牌\n• 二等賞：雷射閃卡全套組\n• 參與賞：限定圓形胸章`
-      }
-    ];
-
-    let currentCards = [];
-    let imagePointers = {}; // 追蹤卡片當前顯示圖片 index
+    const ADMIN_PASSWORD = "admin";
     let isAdmin = false;
 
-    // 多語系切換定義
-    const translations = {
-      'zh-TW': {
-        back: '後退', forward: '前進', reload: '重新整理',
-        fileDesktop: 'winter-desktop-os', commitDesktop: '整合全部生咖、抽卡、應援物與互動網頁 ↗',
-        fileRes: 'cafe-reservation', commitRes: '生咖場次預約系統 ↗',
-        fileCd: 'winter-cd-player', commitCd: '復古隨身聽音樂 CD 互動網頁 ↗',
-        fileWest: 'winter-wildwest', commitWest: '西部荒野主題視訊互動網頁 ↗',
-        heroTitle: 'WINTER 虛擬桌機整合系統',
-        heroDesc: '最核心的整合入口！包含生咖預約、生咖資訊、基本應援周邊、LuckyDraw 抽卡、以及各項互動式網頁，可點擊桌機資料夾深入探索。',
-        heroBtn: '進入桌機系統 ↗',
-        secTitle: '📍 生咖活動圖文專區',
-        addCard: '新增資訊框格', save: '儲存變更', reset: '還原預設', exit: '退出'
-      },
-      'en': {
-        back: 'Back', forward: 'Forward', reload: 'Reload',
-        fileDesktop: 'winter-desktop-os', commitDesktop: 'Hub for reservation, gifts, LuckyDraw & games ↗',
-        fileRes: 'cafe-reservation', commitRes: 'Birthday Cafe Reservation System ↗',
-        fileCd: 'winter-cd-player', commitCd: 'Retro CD Player interactive music ↗',
-        fileWest: 'winter-wildwest', commitWest: 'Wild West themed video web ↗',
-        heroTitle: 'WINTER Virtual Desktop Portal',
-        heroDesc: 'The primary hub integrating cafe reservations, event details, gifts, LuckyDraw, and interactive features.',
-        heroBtn: 'Launch Desktop ↗',
-        secTitle: '📍 Cafe Details & Goods',
-        addCard: 'Add Card', save: 'Save', reset: 'Reset', exit: 'Exit'
-      },
-      'ko': {
-        back: '뒤로', forward: '앞으로', reload: '새로고침',
-        fileDesktop: 'winter-desktop-os', commitDesktop: '생카 예약, 특전, 럭키드로우 및 웹게임 통합 ↗',
-        fileRes: 'cafe-reservation', commitRes: '생일카페 회차 예약 시스템 ↗',
-        fileCd: 'winter-cd-player', commitCd: '레트로 CD 플레이어 음악 인터랙티브 ↗',
-        fileWest: 'winter-wildwest', commitWest: '웨스턴 콘셉트 비디오 인터랙티브 ↗',
-        heroTitle: 'WINTER 데스크탑 통합 시스템',
-        heroDesc: '생카 예약, 카페 상세 정보, 기본 특전, 럭키드로우 및 웹게임을 모두 모은 종합 포털입니다.',
-        heroBtn: '데스크탑 시스템 열기 ↗',
-        secTitle: '📍 생카 상세 및 특전 안내',
-        addCard: '박스 추가', save: '저장', reset: '초기화', exit: '종료'
-      },
-      'ja': {
-        back: '戻る', forward: '進む', reload: '更新',
-        fileDesktop: 'winter-desktop-os', commitDesktop: '予約・特典・ラッキードロー・Web体験を網羅 ↗',
-        fileRes: 'cafe-reservation', commitRes: 'カフェ予約システム ↗',
-        fileCd: 'winter-cd-player', commitCd: 'レトロCDプレーヤー音楽Web ↗',
-        fileWest: 'winter-wildwest', commitWest: 'ウエスタン風動画インタラクティブ ↗',
-        heroTitle: 'WINTER デスクトップ総合案内',
-        heroDesc: 'カフェ事前予約、イベント案内、特典、ラッキードロー、体験型Webを一つに統合したメインシステムです。',
-        heroBtn: 'デスクトップを開く ↗',
-        secTitle: '📍 カフェ詳細・特典エリア',
-        addCard: '新規追加', save: '保存', reset: 'リセット', exit: '終了'
-      }
-    };
-
-    function changeLanguage(lang) {
-      const t = translations[lang] || translations['zh-TW'];
-      document.getElementById('txt-back').textContent = t.back;
-      document.getElementById('txt-forward').textContent = t.forward;
-      document.getElementById('txt-reload').textContent = t.reload;
-      document.getElementById('txt-commit-desktop').textContent = t.commitDesktop;
-      document.getElementById('txt-commit-res').textContent = t.commitRes;
-      document.getElementById('txt-commit-cd').textContent = t.commitCd;
-      document.getElementById('txt-commit-west').textContent = t.commitWest;
-      document.getElementById('txt-hero-title').textContent = t.heroTitle;
-      document.getElementById('txt-hero-desc').textContent = t.heroDesc;
-      document.getElementById('txt-hero-btn').textContent = t.heroBtn;
-      document.getElementById('txt-sec-title').textContent = t.secTitle;
-      document.getElementById('txt-add-card').textContent = t.addCard;
-      document.getElementById('txt-save').textContent = t.save;
-      document.getElementById('txt-reset').textContent = t.reset;
-      document.getElementById('txt-exit').textContent = t.exit;
+    // 同步視窗實際高度（相容舊版 iMac Safari 與 iOS Safari，取代不支援的 100dvh）
+    function syncAppHeight() {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      document.documentElement.style.setProperty('--app-height', vh + 'px');
+      fitAllVideoIframes();
     }
 
-    // 渲染卡片清單
-    function renderCards() {
-      const container = document.getElementById('cards-container');
-      container.innerHTML = '';
+    // 方案 A 核心：依據視訊框容器實際寬高比，動態計算 iframe 16:9 滿版覆蓋尺寸（零黑邊、自動隨 iMac 視窗縮放）
+    function fitAllVideoIframes() {
+      const box = document.getElementById('winterViewportBox');
+      if (!box) return;
+      const bw = box.clientWidth;
+      const bh = box.clientHeight;
+      if (!bw || !bh) return;
 
-      currentCards.forEach((card) => {
-        if (imagePointers[card.id] === undefined) {
-          imagePointers[card.id] = 0;
+      const videoRatio = 16 / 9;
+      const boxRatio = bw / bh;
+      // 額外放大 1.16 倍以隱藏 YouTube 頂部標題列與底部控制列
+      const overscan = 1.16;
+
+      let targetW, targetH;
+      if (boxRatio > videoRatio) {
+        // iMac 超寬視窗：寬度吃滿，高度依 16:9 等比例撐大
+        targetW = bw * overscan;
+        targetH = (bw / videoRatio) * overscan;
+      } else {
+        // 直立或較窄視窗：高度吃滿，寬度依 16:9 等比例撐大
+        targetH = bh * overscan;
+        targetW = (bh * videoRatio) * overscan;
+      }
+
+      const iframes = document.querySelectorAll('#winterVideoWrapper iframe');
+      for (let i = 0; i < iframes.length; i++) {
+        iframes[i].style.width = Math.ceil(targetW) + 'px';
+        iframes[i].style.height = Math.ceil(targetH) + 'px';
+      }
+    }
+
+    window.addEventListener('resize', syncAppHeight);
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        syncAppHeight();
+        if (document.getElementById('videoChatContainer').classList.contains('active')) {
+          initUserWebcam();
         }
-        const imgIdx = imagePointers[card.id];
-        const totalImg = (card.images && card.images.length > 0) ? card.images.length : 1;
-        const currentSrc = (card.images && card.images[imgIdx]) ? card.images[imgIdx] : 'https://via.placeholder.com/600x400?text=No+Image';
+      }, 150);
+    });
 
-        const cardEl = document.createElement('article');
-        cardEl.className = 'info-card';
-        cardEl.id = `card-el-${card.id}`;
+    const LOW_SAT_BARN_ICON = `<svg class="barn-icon-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 1.5L1.5 7H3.2V14.5H12.8V7H14.5L8 1.5Z" fill="#b08d74" stroke="#4a2e1b" stroke-width="1.2" stroke-linejoin="round"/><rect x="6.2" y="9.2" width="3.6" height="5.3" fill="#3d2112"/><rect x="4" y="6" width="2.2" height="2.2" fill="#d8cbbd" stroke="#5a3d28" stroke-width="0.7"/><rect x="9.8" y="6" width="2.2" height="2.2" fill="#d8cbbd" stroke="#5a3d28" stroke-width="0.7"/></svg>`;
 
-        cardEl.innerHTML = `
-          <div class="info-card-header">
-            <span class="card-title-text ${isAdmin ? 'editing-active' : ''}" 
-                  id="title-${card.id}" 
-                  contenteditable="${isAdmin}">${escapeHtml(card.title)}</span>
-            <button class="delete-card-btn" style="display: ${isAdmin ? 'inline-block' : 'none'}" onclick="deleteCard('${card.id}')">刪除</button>
-          </div>
+    const RANCH_MASTER_CONFIG = {
+      "environment": {
+        "horizonRatio": 0.67
+      },
+      "characters": {
+        "dog": {
+          "image": "https://raw.githubusercontent.com/u11150003-arch/winter-wildwest/main/Pponyohat.png",
+          "scale": 130
+        },
+        "horse": {
+          "image": "",
+          "scale": 120
+        }
+      },
+      "customProps": [
+        {
+          "id": "prop_cactus_1",
+          "name": "左間隙仙人掌",
+          "image": "",
+          "xRatio": 0.34,
+          "yOffset": 0,
+          "scale": 90
+        },
+        {
+          "id": "prop_cactus_2",
+          "name": "右間隙仙人掌",
+          "image": "",
+          "xRatio": 0.66,
+          "yOffset": 0,
+          "scale": 85
+        }
+      ],
+      "barns": [
+        {
+          "id": "barn_winter",
+          "name": "윈터",
+          "isKorean": true,
+          "customImg": "",
+          "xRatio": 0.18,
+          "videoUrl": "https://youtu.be/mDkAMfP2Yck?si=HCzbafh2nRJnASuE",
+          "adjust": { "scale": 100, "x": 50, "y": 50, "start": 0, "end": 0 }
+        },
+        {
+          "id": "barn_pponyo",
+          "name": "Pponyo",
+          "isKorean": false,
+          "customImg": "",
+          "xRatio": 0.5,
+          "videoUrl": "https://youtu.be/vDUytu76vIE?si=0DBj4HIGP08BZ7ZG",
+          "adjust": { "scale": 127, "x": 50, "y": 50, "start": 0, "end": 0 }
+        },
+        {
+          "id": "barn_minjeong",
+          "name": "민정",
+          "isKorean": true,
+          "customImg": "",
+          "xRatio": 0.82,
+          "videoUrl": "https://youtu.be/wNfXNDE09tw?si=8bFK11XOljw-ezno",
+          "adjust": { "scale": 110, "x": 50, "y": 50, "start": 0, "end": 0 }
+        }
+      ]
+    };
 
-          <div class="carousel-wrap">
-            <img id="img-${card.id}" src="${currentSrc}" alt="${escapeHtml(card.title)}">
-            
-            <!-- 上一張 / 下一張 切換按鈕 -->
-            <button class="carousel-nav carousel-prev" onclick="prevImage('${card.id}')" title="Previous Image">◀</button>
-            <button class="carousel-nav carousel-next" onclick="nextImage('${card.id}')" title="Next Image">▶</button>
-            <div class="carousel-indicator" id="indicator-${card.id}">${imgIdx + 1} / ${totalImg}</div>
-            
-            <div class="img-edit-prompt" style="display: ${isAdmin ? 'block' : 'none'}" onclick="manageCardImages('${card.id}')">
-              📷 編輯相片清單 (${totalImg}張)
-            </div>
-          </div>
+    const CONFIG_KEY = "winter_wildwest_v2026_hide_end_yt_v4";
+    let saved = localStorage.getItem(CONFIG_KEY);
+    let ranchConfig = saved ? JSON.parse(saved) : RANCH_MASTER_CONFIG;
+    let barnsData = ranchConfig.barns;
 
-          <div class="info-card-text ${isAdmin ? 'editing-active' : ''}" 
-               id="text-${card.id}" 
-               contenteditable="${isAdmin}">${escapeHtml(card.text)}</div>
-        `;
-        container.appendChild(cardEl);
+    let activeBarnIndex = 0;
+    let userCameraStream = null;
+    let ranchAnimFrame = null;
+    let animTimer = 0;
+
+    let cloudList = [
+      { x: 30, yRatio: 0.42, speed: 0.32, scale: 1.15 },
+      { x: 220, yRatio: 0.50, speed: 0.22, scale: 1.0 },
+      { x: 420, yRatio: 0.36, speed: 0.26, scale: 1.1 }
+    ];
+
+    let dogPos = { x: 0, y: 0, targetX: 0, targetY: 0, dir: -1 };
+    let horsePos = { x: 0, y: 0, targetX: 0, targetY: 0, dir: 1 };
+    let isDogHeadingToBarn = false;
+    let isZoomingScene = false;
+    let sceneZoomScale = 1;
+    let targetBarn = null;
+    let endStopTimer = null;
+    let dogBubbleTimer = 0;
+
+    let audioContextUnlocked = false;
+    function unlockSafariAudio() {
+      if (audioContextUnlocked) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          gain.gain.value = 0.0001;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(0);
+          osc.stop(0.04);
+          if (ctx.state === 'suspended') ctx.resume();
+        }
+        audioContextUnlocked = true;
+      } catch(e) {}
+    }
+
+    function normalizeImageUrl(url) {
+      if (!url) return '';
+      if (url.includes('github.com') && url.includes('/blob/')) {
+        return url.replace('github.com', 'raw.githubusercontent.com').replace('/blob/', '/');
+      }
+      const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (m) return `https://lh3.googleusercontent.com/d/${m[1]}`;
+      return url;
+    }
+
+    function setupDynamicFavicon() {
+      const dogImg = new Image();
+      dogImg.crossOrigin = "anonymous";
+      dogImg.src = normalizeImageUrl("https://raw.githubusercontent.com/u11150003-arch/winter-wildwest/main/Pponyohat.png");
+      dogImg.onload = () => {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 128;
+          c.height = 128;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 128, 128);
+          ctx.drawImage(dogImg, 8, 8, 112, 112);
+
+          const dataUrl = c.toDataURL('image/png');
+          const fav = document.getElementById('dynamicFavicon');
+          const apple = document.getElementById('dynamicAppleIcon');
+          if (fav) fav.href = dataUrl;
+          if (apple) apple.href = dataUrl;
+        } catch(e) {}
+      };
+    }
+
+    const imageCache = {};
+    function getRawImage(src) {
+      if (!src) return null;
+      src = normalizeImageUrl(src);
+      if (imageCache[src]) return imageCache[src];
+
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.src = src;
+
+      const holder = { img: img, ready: false };
+      imageCache[src] = holder;
+      img.onload = () => { holder.ready = true; };
+      return holder;
+    }
+
+    function handleGlobalClick(e) {
+      unlockSafariAudio();
+      const menu = document.getElementById('startMenu');
+      if (menu && menu.style.display === 'block') {
+        menu.style.display = 'none';
+      }
+    }
+
+    function toggleStartMenu(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('startMenu');
+      menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function extractDriveId(url) {
+      if (!url) return null;
+      const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      return match ? match[1] : null;
+    }
+
+    function extractYoutubeId(url) {
+      if (!url) return null;
+      if (url.includes("shorts/")) return url.split("shorts/")[1].split("?")[0].split("&")[0].substring(0, 11);
+      if (url.includes("v=")) return url.split("v=")[1].substring(0, 11);
+      if (url.includes("youtu.be/")) return url.split("youtu.be/")[1].substring(0, 11);
+      if (url.length === 11 && !url.includes("/") && !url.includes(".")) return url.trim();
+      return null;
+    }
+
+    function saveRanchState() {
+      ranchConfig.barns = barnsData;
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(ranchConfig));
+      renderSelectorChips();
+      preloadAllBarnIframes();
+    }
+
+    function exportRanchState() {
+      saveRanchState();
+      const code = `const RANCH_MASTER_CONFIG = ${JSON.stringify(ranchConfig, null, 2)};`;
+      navigator.clipboard.writeText(code).then(() => {
+        alert("✅ 成功複製配置代碼！貼回 index.html 即可永久儲存。");
+      }).catch(() => {
+        prompt("請複製以下配置代碼：", code);
       });
     }
 
-    // 輪播切換：上一張、下一張
-    function prevImage(cardId) {
-      const card = currentCards.find(c => c.id === cardId);
-      if (!card || !card.images || card.images.length <= 1) return;
-      imagePointers[cardId] = (imagePointers[cardId] - 1 + card.images.length) % card.images.length;
-      updateCardImage(cardId);
-    }
-
-    function nextImage(cardId) {
-      const card = currentCards.find(c => c.id === cardId);
-      if (!card || !card.images || card.images.length <= 1) return;
-      imagePointers[cardId] = (imagePointers[cardId] + 1) % card.images.length;
-      updateCardImage(cardId);
-    }
-
-    function updateCardImage(cardId) {
-      const card = currentCards.find(c => c.id === cardId);
-      const idx = imagePointers[cardId];
-      const imgEl = document.getElementById(`img-${cardId}`);
-      const indicator = document.getElementById(`indicator-${cardId}`);
-      if (imgEl && card.images[idx]) {
-        imgEl.src = card.images[idx];
-      }
-      if (indicator) {
-        indicator.textContent = `${idx + 1} / ${card.images.length}`;
+    function toggleAdmin(e) {
+      if (e) e.stopPropagation();
+      if (isAdmin) {
+        isAdmin = false;
+        document.body.classList.remove('admin-mode');
+        alert("已退出管理員模式");
+      } else {
+        const input = prompt("請輸入管理員密碼：");
+        if (input === ADMIN_PASSWORD) {
+          isAdmin = true;
+          document.body.classList.add('admin-mode');
+          alert("登入成功！已解鎖上方管理工具列。");
+        } else if (input !== null) {
+          alert("密碼錯誤！");
+        }
       }
     }
 
-    // Start 選單開關
-    function toggleStartMenu() {
-      const menu = document.getElementById('start-menu');
-      menu.style.display = (menu.style.display === 'block') ? 'none' : 'block';
+    function renderSelectorChips() {
+      const bar = document.getElementById('barnSelectorBar');
+      if (!bar) return;
+      bar.innerHTML = '';
+
+      barnsData.forEach((b, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `barn-chip ${idx === activeBarnIndex ? 'active' : ''} ${b.isKorean ? 'korean-chip' : ''}`;
+        btn.innerHTML = `${LOW_SAT_BARN_ICON}<span>${b.name}</span>`;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          selectBarnAndMove(idx);
+        };
+        bar.appendChild(btn);
+      });
     }
 
-    document.addEventListener('click', (e) => {
-      const startMenu = document.getElementById('start-menu');
-      const startBtn = document.querySelector('.taskbar-btn');
-      if (startMenu && startBtn && !startMenu.contains(e.target) && !startBtn.contains(e.target)) {
-        startMenu.style.display = 'none';
+    function preloadAllBarnIframes() {
+      barnsData.forEach(b => {
+        const iframe = document.getElementById(`iframe_${b.id}`);
+        if (!iframe) return;
+        const ytId = extractYoutubeId(b.videoUrl);
+        if (ytId) {
+          const adj = b.adjust || { start: 0, end: 0 };
+          const startSec = parseInt(adj.start, 10) || 0;
+          let srcUrl = `https://www.youtube.com/embed/${ytId}?autoplay=0&mute=1&playsinline=1&controls=0&rel=0&iv_load_policy=3&modestbranding=1&enablejsapi=1`;
+          if (startSec > 0) srcUrl += `&start=${startSec}`;
+          if (!iframe.src || iframe.src === 'about:blank') {
+            iframe.src = srcUrl;
+          }
+        }
+      });
+    }
+
+    function returnToRanchMap() {
+      isDogHeadingToBarn = false;
+      isZoomingScene = false;
+      sceneZoomScale = 1;
+      targetBarn = null;
+
+      document.body.classList.remove('in-video-call');
+      const meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', '#7b9cb0');
+
+      document.getElementById('videoChatContainer').classList.remove('active');
+      document.getElementById('ranchCanvasWrap').style.display = 'flex';
+      document.getElementById('ranchHeader').style.display = 'block';
+      document.querySelectorAll('.modal-win').forEach(m => m.style.display = 'none');
+      stopWinterVideo();
+      stopUserWebcam();
+      renderSelectorChips();
+    }
+
+    function selectBarnAndMove(idx) {
+      unlockSafariAudio();
+      activeBarnIndex = idx;
+      renderSelectorChips();
+      targetBarn = barnsData[idx];
+
+      activateAndPlayBarnVideo(targetBarn);
+      applyVideoTransform(targetBarn);
+
+      const canvas = document.getElementById('ranchCanvas');
+      const w = canvas.width;
+      const h = canvas.height;
+      const horizonY = h * (ranchConfig.environment.horizonRatio || 0.67);
+      const barnX = w * targetBarn.xRatio;
+
+      dogPos.targetX = barnX;
+      dogPos.targetY = horizonY + 3;
+      isDogHeadingToBarn = true;
+
+      setTimeout(() => {
+        isZoomingScene = true;
+        setTimeout(() => {
+          enterVideoChat(targetBarn);
+        }, 550);
+      }, 500);
+    }
+
+    function enterVideoChat(barn) {
+      document.body.classList.add('in-video-call');
+      const meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', '#000000');
+
+      document.getElementById('ranchCanvasWrap').style.display = 'none';
+      document.getElementById('ranchHeader').style.display = 'none';
+      
+      const container = document.getElementById('videoChatContainer');
+      container.classList.add('active');
+
+      // 進入視訊畫面後立即依據當前螢幕尺寸計算滿版比例（連續兩幀確保 Safari 版面完成重排）
+      fitAllVideoIframes();
+      requestAnimationFrame(fitAllVideoIframes);
+
+      document.getElementById('winterVideoTitle').innerText = `🤠 WINTER [${barn.name}]`;
+      initUserWebcam();
+    }
+
+    function applyVideoTransform(barn) {
+      const wrapper = document.getElementById('winterVideoWrapper');
+      if (!wrapper) return;
+      const adj = barn.adjust || { scale: 100, x: 50, y: 50, start: 0, end: 0 };
+      const scaleVal = (adj.scale || 100) / 100;
+      const transX = (adj.x - 50);
+      const transY = (adj.y - 50);
+      const tf = `scale(${scaleVal}) translate(${transX}%, ${transY}%)`;
+      wrapper.style.webkitTransform = tf;
+      wrapper.style.transform = tf;
+    }
+
+    // 播放結束時觸發：自動拉起「通話結束」防護遮罩
+    function onVideoEndReached() {
+      const endShield = document.getElementById('callEndedShield');
+      if (endShield) endShield.classList.add('active');
+
+      barnsData.forEach(b => {
+        const el = document.getElementById(`iframe_${b.id}`);
+        if (el && el.contentWindow) {
+          try {
+            el.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+          } catch(e) {}
+        }
+      });
+      const directVideo = document.getElementById('winterVideoDirect');
+      if (directVideo) directVideo.pause();
+    }
+
+    function replayCurrentVideo(e) {
+      if (e) e.stopPropagation();
+      const endShield = document.getElementById('callEndedShield');
+      if (endShield) endShield.classList.remove('active');
+      activateAndPlayBarnVideo(barnsData[activeBarnIndex]);
+    }
+
+    // 監聽 YouTube 播放器廣播事件（狀態 0: YT.PlayerState.ENDED）
+    window.addEventListener('message', (event) => {
+      try {
+        const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        if (data && (data.event === 'infoDelivery' || data.info)) {
+          const info = data.info;
+          if (info && info.playerState === 0) {
+            onVideoEndReached();
+          }
+        }
+      } catch (err) {}
+    });
+
+    function activateAndPlayBarnVideo(barn) {
+      if (endStopTimer) clearTimeout(endStopTimer);
+      unlockSafariAudio();
+
+      const endShield = document.getElementById('callEndedShield');
+      if (endShield) endShield.classList.remove('active');
+
+      const shield = document.getElementById('connectingShield');
+      if (shield) {
+        shield.classList.add('active');
+        clearTimeout(shield._hideTimer);
+      }
+
+      barnsData.forEach(b => {
+        const el = document.getElementById(`iframe_${b.id}`);
+        if (el) {
+          el.classList.remove('active-video');
+          if (b.id !== barn.id && el.contentWindow) {
+            try {
+              el.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+            } catch(e) {}
+          }
+        }
+      });
+
+      const directVideo = document.getElementById('winterVideoDirect');
+      const activeIframe = document.getElementById(`iframe_${barn.id}`);
+      const ytId = extractYoutubeId(barn.videoUrl);
+      const driveId = extractDriveId(barn.videoUrl);
+      const adj = barn.adjust || { scale: 100, x: 50, y: 50, start: 0, end: 0 };
+      const startSec = parseInt(adj.start, 10) || 0;
+      const endSec = parseInt(adj.end, 10) || 0;
+
+      if (ytId && activeIframe) {
+        directVideo.pause(); directVideo.style.display = 'none';
+        activeIframe.classList.add('active-video');
+        fitAllVideoIframes();
+
+        let srcUrl = `https://www.youtube.com/embed/${ytId}?autoplay=1&mute=0&playsinline=1&controls=0&rel=0&iv_load_policy=3&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+        if (startSec > 0) srcUrl += `&start=${startSec}`;
+
+        activeIframe.src = srcUrl;
+
+        const forceTriggerPlay = () => {
+          if (activeIframe.contentWindow) {
+            try {
+              activeIframe.contentWindow.postMessage(JSON.stringify({ event: 'listening' }), '*');
+              activeIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+              activeIframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+            } catch(e) {}
+          }
+        };
+
+        setTimeout(forceTriggerPlay, 300);
+        setTimeout(forceTriggerPlay, 800);
+        setTimeout(forceTriggerPlay, 1500);
+
+        if (shield) {
+          shield._hideTimer = setTimeout(() => {
+            forceTriggerPlay();
+            shield.classList.remove('active');
+          }, 5400);
+        }
+
+        if (endSec > startSec) {
+          const duration = (endSec - startSec) * 1000;
+          endStopTimer = setTimeout(() => {
+            onVideoEndReached();
+          }, duration);
+        }
+      } else if (driveId && activeIframe) {
+        directVideo.pause(); directVideo.style.display = 'none';
+        activeIframe.classList.add('active-video');
+        fitAllVideoIframes();
+        activeIframe.src = `https://drive.google.com/file/d/${driveId}/preview`;
+        if (shield) {
+          shield._hideTimer = setTimeout(() => shield.classList.remove('active'), 5400);
+        }
+      } else {
+        if (activeIframe) activeIframe.classList.remove('active-video');
+        directVideo.style.display = 'block';
+        directVideo.loop = false;
+        directVideo.src = barn.videoUrl;
+        directVideo.currentTime = startSec;
+        directVideo.muted = false;
+        
+        const p = directVideo.play();
+        if (p !== undefined) {
+          p.catch(() => {
+            directVideo.muted = true;
+            directVideo.play().then(() => { directVideo.muted = false; });
+          });
+        }
+
+        directVideo.onended = () => {
+          onVideoEndReached();
+        };
+
+        if (shield) {
+          shield._hideTimer = setTimeout(() => shield.classList.remove('active'), 5400);
+        }
+      }
+    }
+
+    function stopWinterVideo() {
+      if (endStopTimer) clearTimeout(endStopTimer);
+      const shield = document.getElementById('connectingShield');
+      if (shield) {
+        shield.classList.remove('active');
+        clearTimeout(shield._hideTimer);
+      }
+      const endShield = document.getElementById('callEndedShield');
+      if (endShield) endShield.classList.remove('active');
+
+      barnsData.forEach(b => {
+        const el = document.getElementById(`iframe_${b.id}`);
+        if (el && el.contentWindow) {
+          try {
+            el.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+          } catch(e) {}
+          el.classList.remove('active-video');
+        }
+      });
+      const directVideo = document.getElementById('winterVideoDirect');
+      if (directVideo) { directVideo.pause(); directVideo.style.display = 'none'; }
+    }
+
+    function openAdjustModal() {
+      const barn = barnsData[activeBarnIndex];
+      if (!barn) return;
+      const adj = barn.adjust = barn.adjust || { scale: 100, x: 50, y: 50, start: 0, end: 0 };
+
+      document.getElementById('adjustModalTitle').innerText = `🔍 調視訊 (${barn.name})`;
+      document.getElementById('adjustScale').value = adj.scale;
+      document.getElementById('adjustScaleVal').innerText = adj.scale + '%';
+      document.getElementById('adjustPosX').value = adj.x;
+      document.getElementById('adjustPosXVal').innerText = adj.x + '%';
+      document.getElementById('adjustPosY').value = adj.y;
+      document.getElementById('adjustPosYVal').innerText = adj.y + '%';
+      document.getElementById('adjustStartTime').value = adj.start || 0;
+      document.getElementById('adjustEndTime').value = adj.end || 0;
+
+      document.getElementById('adjustModal').style.display = 'block';
+    }
+
+    function applyLiveAdjust() {
+      const barn = barnsData[activeBarnIndex];
+      if (!barn) return;
+
+      const scale = parseInt(document.getElementById('adjustScale').value, 10);
+      const x = parseInt(document.getElementById('adjustPosX').value, 10);
+      const y = parseInt(document.getElementById('adjustPosY').value, 10);
+      const start = parseInt(document.getElementById('adjustStartTime').value, 10) || 0;
+      const end = parseInt(document.getElementById('adjustEndTime').value, 10) || 0;
+
+      document.getElementById('adjustScaleVal').innerText = scale + '%';
+      document.getElementById('adjustPosXVal').innerText = x + '%';
+      document.getElementById('adjustPosYVal').innerText = y + '%';
+
+      barn.adjust = { scale, x, y, start, end };
+      applyVideoTransform(barn);
+    }
+
+    function resetLiveAdjust() {
+      document.getElementById('adjustScale').value = 100;
+      document.getElementById('adjustPosX').value = 50;
+      document.getElementById('adjustPosY').value = 50;
+      document.getElementById('adjustStartTime').value = 0;
+      document.getElementById('adjustEndTime').value = 0;
+      applyLiveAdjust();
+    }
+
+    function saveAndCloseAdjust() {
+      saveRanchState();
+      closeModal('adjustModal');
+      alert("✅ 視訊設定已儲存！");
+      activateAndPlayBarnVideo(barnsData[activeBarnIndex]);
+    }
+
+    function openEnvironmentModal() {
+      const env = ranchConfig.environment;
+      document.getElementById('horizonRatio').value = Math.round(env.horizonRatio * 100);
+      document.getElementById('horizonRatioVal').innerText = Math.round(env.horizonRatio * 100) + '%';
+      document.getElementById('envModal').style.display = 'block';
+    }
+
+    function updateEnvSettings() {
+      const env = ranchConfig.environment;
+      env.horizonRatio = parseInt(document.getElementById('horizonRatio').value, 10) / 100;
+      document.getElementById('horizonRatioVal').innerText = document.getElementById('horizonRatio').value + '%';
+    }
+
+    function openCharactersModal() {
+      const chars = ranchConfig.characters;
+      document.getElementById('dogImgInput').value = chars.dog.image;
+      document.getElementById('dogSizeScale').value = chars.dog.scale;
+      document.getElementById('dogSizeScaleVal').innerText = chars.dog.scale + '%';
+
+      document.getElementById('horseImgInput').value = chars.horse.image;
+      document.getElementById('horseSizeScale').value = chars.horse.scale;
+      document.getElementById('horseSizeScaleVal').innerText = chars.horse.scale + '%';
+
+      document.getElementById('charModal').style.display = 'block';
+    }
+
+    function updateCharSettings() {
+      const chars = ranchConfig.characters;
+      chars.dog.image = normalizeImageUrl(document.getElementById('dogImgInput').value.trim());
+      chars.dog.scale = parseInt(document.getElementById('dogSizeScale').value, 10);
+      document.getElementById('dogSizeScaleVal').innerText = chars.dog.scale + '%';
+
+      chars.horse.image = normalizeImageUrl(document.getElementById('horseImgInput').value.trim());
+      chars.horse.scale = parseInt(document.getElementById('horseSizeScale').value, 10);
+      document.getElementById('horseSizeScaleVal').innerText = chars.horse.scale + '%';
+    }
+
+    function openCustomPropsModal() {
+      renderPropsList();
+      document.getElementById('propsModal').style.display = 'block';
+    }
+
+    function renderPropsList() {
+      const container = document.getElementById('propsListContainer');
+      container.innerHTML = '';
+      if (!ranchConfig.customProps) ranchConfig.customProps = [];
+
+      ranchConfig.customProps.forEach((prop, i) => {
+        const div = document.createElement('div');
+        div.style.padding = '6px';
+        div.style.marginBottom = '6px';
+        div.style.background = '#f0f0f0';
+        div.style.border = '1px solid #999';
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:11px;">
+            <span>#${i+1} ${prop.name}</span>
+            <button type="button" style="font-size:9px;" onclick="removeCustomProp(${i})">刪除</button>
+          </div>
+          <div class="slider-row" style="margin-top:4px;"><span>名稱:</span><input type="text" value="${prop.name}" onchange="updatePropData(${i}, 'name', this.value)"></div>
+          <div class="slider-row"><span>圖片網址:</span><input type="text" value="${prop.image || ''}" placeholder="留空使用像素仙人掌" onchange="updatePropData(${i}, 'image', this.value)"></div>
+          <div class="slider-row"><span>水平位置 (X):</span><input type="range" min="2" max="98" value="${Math.round(prop.xRatio*100)}" oninput="updatePropData(${i}, 'xRatio', this.value/100)"></div>
+          <div class="slider-row"><span>縮放比例:</span><input type="range" min="30" max="200" value="${prop.scale}" oninput="updatePropData(${i}, 'scale', this.value)"></div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function addNewCustomProp() {
+      ranchConfig.customProps.push({
+        id: 'prop_' + Date.now(),
+        name: '仙人掌',
+        image: '',
+        xRatio: 0.34,
+        yOffset: 0,
+        scale: 80
+      });
+      renderPropsList();
+    }
+
+    function updatePropData(idx, key, val) {
+      if (ranchConfig.customProps[idx]) {
+        ranchConfig.customProps[idx][key] = val;
+      }
+    }
+
+    function removeCustomProp(idx) {
+      ranchConfig.customProps.splice(idx, 1);
+      renderPropsList();
+    }
+
+    // 修正核心：手機直立螢幕使用直向比例 (4:3 / 3:4) 釋放完整廣角視野，電腦維持 16:9 寬螢幕比例
+    async function initUserWebcam() {
+      const hint = document.getElementById('camHint');
+      const video = document.getElementById('userCamVideo');
+      stopUserWebcam();
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          hint.style.display = 'block';
+          hint.innerText = "正在連線鏡頭 (僅於本機運作)...";
+
+          const isPortrait = window.innerHeight > window.innerWidth;
+          const videoConstraints = isPortrait
+            ? {
+                facingMode: "user",
+                width: { ideal: 720 },
+                height: { ideal: 960 },
+                aspectRatio: { ideal: 0.75 }
+              }
+            : {
+                facingMode: "user",
+                width: { ideal: 1280 },
+                height: { ideal: 720 }
+              };
+
+          let stream;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: videoConstraints,
+              audio: false
+            });
+          } catch (constraintErr) {
+            // 若部分舊裝置不支援指定比例，自動退回最相容的前鏡頭設定（不強制裁切 16:9）
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: { facingMode: "user" },
+              audio: false
+            });
+          }
+
+          userCameraStream = stream;
+          video.srcObject = stream;
+          hint.style.display = 'none';
+        } catch (err) {
+          hint.style.display = 'block';
+          hint.innerText = "相機未授權或無相機設備\n已維持純 WINTER 視訊模式";
+        }
+      } else {
+        hint.style.display = 'block';
+        hint.innerText = "當前環境不支援調用相機設備";
+      }
+    }
+
+    function stopUserWebcam() {
+      if (userCameraStream) {
+        userCameraStream.getTracks().forEach(t => t.stop());
+        userCameraStream = null;
+      }
+      const v = document.getElementById('userCamVideo');
+      if (v) v.srcObject = null;
+    }
+
+    function editCurrentBarnPrompt() {
+      const b = barnsData[activeBarnIndex];
+      if (!b) return;
+
+      const newName = prompt("重新命名房子名稱：", b.name);
+      if (newName) b.name = newName.trim();
+
+      const newImg = prompt("房子自訂圖片網址 (留空則保持像素木屋)：", b.customImg || "");
+      if (newImg !== null) b.customImg = newImg.trim();
+
+      const url = prompt("更改當前房子影片網址：", b.videoUrl);
+      if (url) {
+        b.videoUrl = url.trim();
+        b.adjust.start = 0;
+        b.adjust.end = 0;
+      }
+
+      saveRanchState();
+      if (document.getElementById('videoChatContainer').classList.contains('active')) {
+        activateAndPlayBarnVideo(b);
+      }
+    }
+
+    // ==============================================================
+    // HTML5 Canvas 系統
+    // ==============================================================
+    function initRanchSystem() {
+      const canvas = document.getElementById('ranchCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const groundTexCanvas = document.createElement('canvas');
+      groundTexCanvas.width = 64;
+      groundTexCanvas.height = 64;
+      const gtCtx = groundTexCanvas.getContext('2d');
+      gtCtx.fillStyle = '#c28c5a';
+      gtCtx.fillRect(0, 0, 64, 64);
+      for (let i = 0; i < 220; i++) {
+        const gx = Math.random() * 64;
+        const gy = Math.random() * 64;
+        gtCtx.fillStyle = Math.random() > 0.5 ? '#b27b4b' : '#d29c69';
+        gtCtx.fillRect(gx, gy, 1.5, 1.5);
+      }
+      const groundPattern = ctx.createPattern(groundTexCanvas, 'repeat');
+
+      function resize() {
+        const wrap = document.getElementById('ranchCanvasWrap');
+        if (!wrap) return;
+        canvas.width = wrap.clientWidth;
+        canvas.height = wrap.clientHeight;
+
+        const horizonY = canvas.height * (ranchConfig.environment.horizonRatio || 0.67);
+
+        const promptEl = document.getElementById('floorPrompt');
+        if (promptEl) {
+          promptEl.style.top = (horizonY + (canvas.height - horizonY) * 0.44) + 'px';
+        }
+
+        if (!isDogHeadingToBarn) {
+          dogPos.x = dogPos.targetX = canvas.width * 0.36;
+          dogPos.y = dogPos.targetY = horizonY + 3;
+          horsePos.x = horsePos.targetX = canvas.width * 0.68;
+          horsePos.y = horsePos.targetY = horizonY;
+        }
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const isMobile = canvas.width < 768;
+        const horizonY = canvas.height * (ranchConfig.environment.horizonRatio || 0.67);
+        let hoveringHouse = false;
+
+        barnsData.forEach((b) => {
+          const bx = canvas.width * b.xRatio;
+          const bw = isMobile ? 96 : 138;
+          const bh = bw * 0.95;
+          if (mx >= bx - bw/2 && mx <= bx + bw/2 && my >= horizonY - bh && my <= horizonY + 10) {
+            hoveringHouse = true;
+          }
+        });
+
+        if (hoveringHouse) {
+          canvas.classList.add('clickable-barn-hover');
+        } else {
+          canvas.classList.remove('clickable-barn-hover');
+        }
+      });
+
+      canvas.addEventListener('click', (e) => {
+        unlockSafariAudio();
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const isMobile = canvas.width < 768;
+        const horizonY = canvas.height * (ranchConfig.environment.horizonRatio || 0.67);
+
+        barnsData.forEach((b, idx) => {
+          const bx = canvas.width * b.xRatio;
+          const bw = isMobile ? 96 : 138;
+          const bh = bw * 0.95;
+
+          if (mx >= bx - bw/2 && mx <= bx + bw/2 && my >= horizonY - bh && my <= horizonY + 15) {
+            selectBarnAndMove(idx);
+          }
+        });
+      });
+
+      function drawFourTierCenteredCloud(x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = '#ffffff';
+
+        ctx.fillRect(-24, 0, 48, 6);
+        ctx.fillRect(-18, -6, 36, 6);
+        ctx.fillRect(-12, -12, 24, 6);
+        ctx.fillRect(-6, -18, 12, 6);
+
+        ctx.restore();
+      }
+
+      function drawLowSatBarn(x, y, width, title, isSelected, customImgUrl, isKorean) {
+        const h = width * 0.92;
+        ctx.save();
+        ctx.translate(x, y);
+
+        if (customImgUrl) {
+          const holder = getRawImage(customImgUrl);
+          if (holder && holder.ready) {
+            ctx.drawImage(holder.img, -width/2, -h, width, h);
+          }
+        } else {
+          ctx.fillStyle = isSelected ? '#844233' : '#6b3728';
+          ctx.fillRect(-width/2, -h, width, h);
+
+          ctx.strokeStyle = '#432219';
+          ctx.lineWidth = 1.4;
+          for (let py = -h + 14; py < 0; py += 14) {
+            ctx.beginPath();
+            ctx.moveTo(-width/2, py);
+            ctx.lineTo(width/2, py);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = '#43261f';
+          ctx.beginPath();
+          ctx.moveTo(-width/2 - 9, -h);
+          ctx.lineTo(0, -h - width * 0.38);
+          ctx.lineTo(width/2 + 9, -h);
+          ctx.closePath();
+          ctx.fill();
+
+          const winSize = width * 0.23;
+          ctx.fillStyle = '#1c0f0c';
+          ctx.fillRect(-winSize/2, -h - width * 0.22, winSize, winSize);
+          ctx.strokeStyle = '#f3eedb';
+          ctx.lineWidth = 1.6;
+          ctx.strokeRect(-winSize/2, -h - width * 0.22, winSize, winSize);
+          ctx.beginPath();
+          ctx.moveTo(-winSize/2, -h - width * 0.22);
+          ctx.lineTo(winSize/2, -h - width * 0.22 + winSize);
+          ctx.moveTo(winSize/2, -h - width * 0.22);
+          ctx.lineTo(-winSize/2, -h - width * 0.22 + winSize);
+          ctx.stroke();
+
+          const doorW = width * 0.35;
+          const doorH = h * 0.58;
+          ctx.fillStyle = '#170c0a';
+          ctx.fillRect(-doorW/2, -doorH, doorW, doorH);
+
+          ctx.fillStyle = '#b38865';
+          ctx.fillRect(-width * 0.44, -h + 6, width * 0.88, 18);
+          ctx.strokeStyle = '#5a3d28';
+          ctx.lineWidth = 1.0;
+          ctx.strokeRect(-width * 0.44, -h + 6, width * 0.88, 18);
+
+          ctx.fillStyle = '#2d180d';
+          if (isKorean) {
+            ctx.font = 'bold 10.5px "GulimChe", "DotumChe", monospace, sans-serif';
+          } else {
+            ctx.font = 'bold 10px "Pixelated MS Sans Serif", "Courier New", monospace, sans-serif';
+          }
+          ctx.textAlign = 'center';
+          ctx.fillText(title, 0, -h + 19);
+        }
+
+        ctx.restore();
+      }
+
+      function drawScreenshotCactus(x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale * 0.82, scale);
+
+        ctx.fillStyle = '#2b6b55';
+        ctx.fillRect(-3.5, -42, 7, 42);
+        ctx.fillRect(-12, -26, 9, 5);
+        ctx.fillRect(-12, -37, 5, 12);
+        ctx.fillRect(3.5, -26, 9, 5);
+        ctx.fillRect(8.5, -37, 5, 12);
+
+        ctx.restore();
+      }
+
+      function drawFadingSpeechBubble(x, y, text, alpha) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.font = "bold 11px monospace";
+        const textW = ctx.measureText(text).width;
+        const padX = 8;
+        const boxW = textW + padX * 2;
+        const boxH = 20;
+
+        ctx.translate(x, y);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(-boxW / 2, -boxH, boxW, boxH);
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(-boxW / 2, -boxH, boxW, boxH);
+
+        ctx.beginPath();
+        ctx.moveTo(-4, 0);
+        ctx.lineTo(0, 5);
+        ctx.lineTo(4, 0);
+        ctx.closePath();
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "#000000";
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(-3, -1.5, 6, 2);
+
+        ctx.fillStyle = "#000000";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, 0, -boxH / 2);
+
+        ctx.restore();
+      }
+
+      function drawNaturalWalkingHorse(x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale * (horsePos.dir > 0 ? 1 : -1), scale);
+
+        const bob = Math.sin(animTimer * 5.5) * 1.0;
+        const trot = Math.sin(animTimer * 5.5) * 3.5;
+
+        const chars = ranchConfig.characters;
+        if (chars.horse.image) {
+          const holder = getRawImage(chars.horse.image);
+          if (holder && holder.ready) {
+            const hw = 56;
+            const hh = 46;
+            ctx.drawImage(holder.img, -hw/2, -hh + bob, hw, hh);
+            ctx.restore();
+            return;
+          }
+        }
+
+        ctx.fillStyle = '#220f08';
+        ctx.fillRect(-22, -30 + bob, 5, 20);
+
+        ctx.fillStyle = '#6b351a';
+        ctx.fillRect(-17, -22 + bob, 9, 13);
+        ctx.fillRect(6, -24 + bob, 14, 15);
+
+        ctx.fillStyle = '#7a3e21';
+        ctx.fillRect(-18, -32 + bob, 38, 20);
+        ctx.fillStyle = '#632f17';
+        ctx.fillRect(-16, -17 + bob, 34, 6);
+
+        ctx.fillStyle = '#7a3e21';
+        ctx.beginPath();
+        ctx.moveTo(8, -28 + bob);
+        ctx.lineTo(19, -43 + bob);
+        ctx.lineTo(26, -40 + bob);
+        ctx.lineTo(15, -16 + bob);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#220f08';
+        ctx.fillRect(8, -43 + bob, 7, 18);
+
+        ctx.fillStyle = '#7a3e21';
+        ctx.fillRect(18, -48 + bob, 15, 12);
+        ctx.fillRect(29, -45 + bob, 6, 7);
+        ctx.fillStyle = '#1c0b05';
+        ctx.fillRect(32, -43 + bob, 2.5, 2.5);
+
+        ctx.fillStyle = '#110502';
+        ctx.fillRect(23, -46 + bob, 3, 3);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(23.5, -46 + bob, 1, 1);
+
+        ctx.fillStyle = '#542611';
+        ctx.fillRect(19, -53 + bob, 4, 6);
+
+        ctx.fillStyle = '#5c2d16';
+        ctx.fillRect(-14 + trot, -11 + bob, 4.5, 12);
+        ctx.fillRect(8 - trot, -11 + bob, 5, 12);
+
+        ctx.fillStyle = '#72371b';
+        ctx.fillRect(-7 - trot, -11 + bob, 4.5, 12);
+        ctx.fillRect(14 + trot, -11 + bob, 5, 12);
+
+        ctx.fillStyle = '#180a04';
+        ctx.fillRect(-14 + trot, 0, 4.5, 3);
+        ctx.fillRect(8 - trot, 0, 5, 3);
+        ctx.fillRect(-7 - trot, 0, 4.5, 3);
+        ctx.fillRect(14 + trot, 0, 5, 3);
+
+        ctx.restore();
+      }
+
+      function drawGroundedDog(x, y, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale * (dogPos.dir > 0 ? 1 : -1), scale);
+
+        const bob = Math.sin(animTimer * 5) * 0.5;
+        const chars = ranchConfig.characters;
+
+        if (chars.dog.image) {
+          const holder = getRawImage(chars.dog.image);
+          if (holder && holder.ready) {
+            const dw = 48;
+            const dh = 48;
+            ctx.drawImage(holder.img, -dw/2, -dh + 5 + bob, dw, dh);
+            ctx.restore();
+            return;
+          }
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-12, -18 + bob, 24, 14);
+        ctx.fillRect(6, -26 + bob, 13, 11);
+        ctx.fillStyle = '#d2a679';
+        ctx.fillRect(4, -28 + bob, 4, 8);
+
+        ctx.fillStyle = '#000';
+        ctx.fillRect(14, -23 + bob, 2.5, 2.5);
+        ctx.fillRect(17, -20 + bob, 2.5, 2);
+
+        ctx.fillStyle = '#7a4b22';
+        ctx.fillRect(2, -30 + bob, 18, 3);
+        ctx.fillRect(5, -35 + bob, 12, 5.5);
+
+        ctx.fillStyle = '#ededed';
+        ctx.fillRect(-9, -4 + bob, 3.5, 5);
+        ctx.fillRect(-2, -4 + bob, 3.5, 5);
+        ctx.fillRect(4, -4 + bob, 3.5, 5);
+        ctx.fillRect(9, -4 + bob, 3.5, 5);
+
+        ctx.restore();
+      }
+
+      function renderLoop() {
+        animTimer += 0.04;
+        dogBubbleTimer += 0.04;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const w = canvas.width;
+        const h = canvas.height;
+        const isMobile = w < 768;
+        const horizonY = h * (ranchConfig.environment.horizonRatio || 0.67);
+
+        ctx.save();
+
+        if (isZoomingScene) {
+          sceneZoomScale += (4.2 - sceneZoomScale) * 0.12;
+          const focusX = targetBarn ? w * targetBarn.xRatio : dogPos.x;
+          const focusY = horizonY - 20;
+          ctx.translate(w / 2, h / 2);
+          ctx.scale(sceneZoomScale, sceneZoomScale);
+          ctx.translate(-focusX, -focusY);
+        }
+
+        ctx.fillStyle = '#7b9cb0';
+        ctx.fillRect(0, 0, w, horizonY);
+
+        cloudList.forEach(cl => {
+          cl.x += cl.speed;
+          if (cl.x > w + 60) cl.x = -60;
+          drawFourTierCenteredCloud(cl.x, horizonY * cl.yRatio, isMobile ? cl.scale * 0.8 : cl.scale * 1.15);
+        });
+
+        ctx.fillStyle = groundPattern;
+        ctx.fillRect(0, horizonY, w, h - horizonY);
+
+        ctx.fillStyle = '#643818';
+        ctx.fillRect(0, horizonY, w, 5);
+
+        const propsToRender = isMobile 
+          ? (ranchConfig.customProps || []).slice(0, 1) 
+          : (ranchConfig.customProps || []);
+
+        propsToRender.forEach(prop => {
+          const px = w * prop.xRatio;
+          const py = horizonY + (prop.yOffset || 0);
+          const pScale = ((prop.scale || 100) / 100) * (isMobile ? 0.95 : 1.15);
+          if (prop.image) {
+            const pHolder = getRawImage(prop.image);
+            if (pHolder && pHolder.ready) {
+              const pw = 28 * pScale;
+              const ph = 28 * pScale;
+              ctx.drawImage(pHolder.img, px - pw/2, py - ph, pw, ph);
+            }
+          } else {
+            drawScreenshotCactus(px, py, pScale);
+          }
+        });
+
+        const barnBaseW = isMobile ? 96 : 138;
+        barnsData.forEach((b, idx) => {
+          const bx = w * b.xRatio;
+          drawLowSatBarn(bx, horizonY, barnBaseW, b.name, idx === activeBarnIndex, b.customImg, b.isKorean);
+        });
+
+        const dogScale = ((ranchConfig.characters.dog.scale || 130) / 100) * (isMobile ? 1.25 : 1.35);
+        const horseScale = ((ranchConfig.characters.horse.scale || 120) / 100) * (isMobile ? 1.0 : 1.2);
+
+        if (isDogHeadingToBarn) {
+          dogPos.dir = (dogPos.targetX > dogPos.x) ? 1 : -1;
+          dogPos.x += (dogPos.targetX - dogPos.x) * 0.12;
+          dogPos.y += (dogPos.targetY - dogPos.y) * 0.12;
+        } else {
+          dogPos.x += dogPos.dir * 0.38;
+          if (dogPos.x < w * 0.08) dogPos.dir = 1;
+          if (dogPos.x > w * 0.42) dogPos.dir = -1;
+
+          horsePos.x += horsePos.dir * 0.45;
+          if (horsePos.x < w * 0.58) horsePos.dir = 1;
+          if (horsePos.x > w * 0.90) horsePos.dir = -1;
+        }
+
+        drawNaturalWalkingHorse(horsePos.x, horsePos.y, horseScale);
+        drawGroundedDog(dogPos.x, dogPos.y, dogScale);
+
+        const cycleTime = 15;
+        const showDuration = 3.0;
+        const fadeTime = 0.4;
+
+        const currentCycle = dogBubbleTimer % cycleTime;
+        const cycleIndex = Math.floor(dogBubbleTimer / cycleTime);
+
+        if (currentCycle <= showDuration) {
+          let alpha = 1.0;
+          if (currentCycle < fadeTime) {
+            alpha = currentCycle / fadeTime;
+          } else if (currentCycle > showDuration - fadeTime) {
+            alpha = (showDuration - currentCycle) / fadeTime;
+          }
+
+          const bubbleText = (cycleIndex % 2 === 0) ? "Pponyo!!" : "Saddle Up";
+          drawFadingSpeechBubble(dogPos.x, dogPos.y - 50 * dogScale, bubbleText, alpha);
+        }
+
+        ctx.restore();
+
+        ranchAnimFrame = requestAnimationFrame(renderLoop);
+      }
+
+      renderLoop();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        unlockSafariAudio();
+        syncAppHeight();
+        const canvas = document.getElementById('ranchCanvas');
+        if (canvas) {
+          const wrap = document.getElementById('ranchCanvasWrap');
+          if (wrap) {
+            canvas.width = wrap.clientWidth;
+            canvas.height = wrap.clientHeight;
+          }
+        }
       }
     });
 
-    // 管理員登入模式（密碼 0401，不顯示密碼文字）
-    function promptAdminLogin() {
-      if (isAdmin) {
-        alert('目前已在管理員模式中！');
-        return;
-      }
-      const pwd = prompt('請輸入管理員密碼：');
-      if (pwd === '0401') {
-        enableAdmin();
-      } else if (pwd !== null) {
-        alert('密碼錯誤！');
-      }
-    }
+    window.addEventListener("pageshow", () => {
+      unlockSafariAudio();
+      syncAppHeight();
+    });
 
-    function enableAdmin() {
-      isAdmin = true;
-      document.getElementById('admin-banner').style.display = 'flex';
-      renderCards();
-      alert('管理員驗證成功！可直接點擊文字編輯，點擊「📷 編輯相片清單」更換/新增照片，或點擊「➕ 新增資訊框格」。');
-    }
-
-    function exitAdmin() {
-      isAdmin = false;
-      document.getElementById('admin-banner').style.display = 'none';
-      renderCards();
-    }
-
-    // 動態新增與刪除框格
-    function addNewCard() {
-      const title = prompt('請輸入新框格的標題 (例如：交通指引、生咖限定周邊)：', '📍 新活動框格');
-      if (!title) return;
-      const newId = 'card-' + Date.now();
-      currentCards.push({
-        id: newId,
-        title: title,
-        images: ['https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80'],
-        text: '請在此點擊輸入詳細說明內容...'
-      });
-      imagePointers[newId] = 0;
-      renderCards();
-    }
-
-    function deleteCard(cardId) {
-      if (confirm('確定要刪除這個資訊框格嗎？')) {
-        currentCards = currentCards.filter(c => c.id !== cardId);
-        renderCards();
-      }
-    }
-
-    // 管理多張圖片清單
-    function manageCardImages(cardId) {
-      const card = currentCards.find(c => c.id === cardId);
-      if (!card) return;
-      const currentListStr = card.images.join('\n');
-      const input = prompt('請輸入圖片網址（每行一張網址）：', currentListStr);
-      if (input !== null) {
-        const urls = input.split('\n').map(s => s.trim()).filter(s => s.length > 0);
-        if (urls.length > 0) {
-          card.images = urls;
-          imagePointers[cardId] = 0;
-          renderCards();
-        } else {
-          alert('請至少保留一張圖片網址！');
-        }
-      }
-    }
-
-    // 儲存與還原
-    function saveData() {
-      currentCards.forEach(card => {
-        const titleEl = document.getElementById(`title-${card.id}`);
-        const textEl = document.getElementById(`text-${card.id}`);
-        if (titleEl) card.title = titleEl.innerText;
-        if (textEl) card.text = textEl.innerText;
-      });
-
-      localStorage.setItem('winter_bday_cards_data', JSON.stringify(currentCards));
-      alert('所有修改已成功儲存至此瀏覽器！');
-    }
-
-    function resetData() {
-      if (confirm('確定要清除所有自訂資料並還原成預設內容嗎？')) {
-        localStorage.removeItem('winter_bday_cards_data');
-        currentCards = JSON.parse(JSON.stringify(defaultCards));
-        imagePointers = {};
-        renderCards();
-      }
-    }
-
-    function escapeHtml(text) {
-      return (text || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
-    // 頁面初始化
     window.addEventListener('DOMContentLoaded', () => {
-      const saved = localStorage.getItem('winter_bday_cards_data');
-      if (saved) {
-        try {
-          currentCards = JSON.parse(saved);
-        } catch (e) {
-          currentCards = JSON.parse(JSON.stringify(defaultCards));
-        }
-      } else {
-        currentCards = JSON.parse(JSON.stringify(defaultCards));
-      }
-      renderCards();
+      syncAppHeight();
+      setupDynamicFavicon();
+      renderSelectorChips();
+      preloadAllBarnIframes();
+      initRanchSystem();
     });
   </script>
 </body>
