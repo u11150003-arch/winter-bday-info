@@ -212,7 +212,7 @@
       width: 100%; height: 100%; display: block;
     }
 
-    /* 視訊分割容器：寬螢幕左右並排，手機上下並排 */
+    /* 視訊分割容器：方案 A 滿版自適應（iMac 寬螢幕左右並排，手機上下並排） */
     .video-chat-container {
       position: absolute;
       top: max(6px, var(--safe-top));
@@ -327,7 +327,7 @@
       transform-origin: center center;
     }
     
-    /* 滿版無黑邊影片樣式 */
+    /* 方案 A：滿版自適應影片樣式 */
     .video-element-wrapper iframe {
       position: absolute !important;
       top: 50% !important;
@@ -343,14 +343,11 @@
       display: block !important;
     }
     .video-element-wrapper video {
-      position: absolute;
-      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 20%;
       border: none;
-      display: block;
     }
 
     /* 統一大小連線中遮罩：持續 5.4 秒 */
@@ -438,21 +435,14 @@
       cursor: default;
     }
 
-    /* 本機前鏡頭畫面 */
     .mirror-cam { 
       -webkit-transform: scaleX(-1);
       transform: scaleX(-1); 
       width: 100%; 
       height: 100%; 
       object-fit: cover; 
-      object-position: center center;
+      object-position: center 20%;
     }
-    @media (max-width: 768px) {
-      .mirror-cam {
-        object-position: center 45%;
-      }
-    }
-
     .cam-hint {
       position: absolute; font-size: 11px; color: #aaa; text-align: center; padding: 8px;
     }
@@ -669,7 +659,7 @@
               <iframe id="iframe_barn_winter" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
               <iframe id="iframe_barn_pponyo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
               <iframe id="iframe_barn_minjeong" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-              <video id="winterVideoDirect" autoplay playsinline webkit-playsinline></video>
+              <video id="winterVideoDirect" style="width:100%; height:100%; display:none;" autoplay playsinline webkit-playsinline></video>
               <div class="yt-pointer-guard"></div>
             </div>
             <!-- 連線中遮罩 (5.4s) -->
@@ -853,13 +843,13 @@
     const ADMIN_PASSWORD = "admin";
     let isAdmin = false;
 
+    // 同步視窗實際高度
     function syncAppHeight() {
       const vh = window.innerHeight || document.documentElement.clientHeight;
       document.documentElement.style.setProperty('--app-height', vh + 'px');
       fitAllVideoIframes();
     }
 
-    // 保留若未來手動改為 YouTube 連結時的滿版計算
     function fitAllVideoIframes() {
       const box = document.getElementById('winterViewportBox');
       if (!box) return;
@@ -867,7 +857,7 @@
       const bh = box.clientHeight;
       if (!bw || !bh) return;
 
-      const videoRatio = 9 / 16;
+      const videoRatio = 16 / 9;
       const boxRatio = bw / bh;
       const overscan = 1.16;
 
@@ -889,12 +879,7 @@
 
     window.addEventListener('resize', syncAppHeight);
     window.addEventListener('orientationchange', () => {
-      setTimeout(() => {
-        syncAppHeight();
-        if (document.getElementById('videoChatContainer').classList.contains('active')) {
-          initUserWebcam();
-        }
-      }, 150);
+      setTimeout(syncAppHeight, 120);
     });
 
     const LOW_SAT_BARN_ICON = `<svg class="barn-icon-svg" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 1.5L1.5 7H3.2V14.5H12.8V7H14.5L8 1.5Z" fill="#b08d74" stroke="#4a2e1b" stroke-width="1.2" stroke-linejoin="round"/><rect x="6.2" y="9.2" width="3.6" height="5.3" fill="#3d2112"/><rect x="4" y="6" width="2.2" height="2.2" fill="#d8cbbd" stroke="#5a3d28" stroke-width="0.7"/><rect x="9.8" y="6" width="2.2" height="2.2" fill="#d8cbbd" stroke="#5a3d28" stroke-width="0.7"/></svg>`;
@@ -938,7 +923,7 @@
           "isKorean": true,
           "customImg": "",
           "xRatio": 0.18,
-          "videoUrl": "https://github.com/u11150003-arch/winter-wildwest/blob/main/left_what%20is%20love.mp4",
+          "videoUrl": "https://raw.githubusercontent.com/u11150003-arch/winter-wildwest/main/left_what%20is%20love.mp4",
           "adjust": { "scale": 100, "x": 50, "y": 50, "start": 0, "end": 0 }
         },
         {
@@ -947,8 +932,8 @@
           "isKorean": false,
           "customImg": "",
           "xRatio": 0.5,
-          "videoUrl": "https://github.com/u11150003-arch/winter-wildwest/blob/main/middle_ponyo.mp4",
-          "adjust": { "scale": 100, "x": 50, "y": 50, "start": 0, "end": 0 }
+          "videoUrl": "https://raw.githubusercontent.com/u11150003-arch/winter-wildwest/main/middle_ponyo.mp4",
+          "adjust": { "scale": 127, "x": 50, "y": 50, "start": 0, "end": 0 }
         },
         {
           "id": "barn_minjeong",
@@ -956,13 +941,13 @@
           "isKorean": true,
           "customImg": "",
           "xRatio": 0.82,
-          "videoUrl": "https://github.com/u11150003-arch/winter-wildwest/blob/main/right_bye.mp4",
-          "adjust": { "scale": 100, "x": 50, "y": 50, "start": 0, "end": 0 }
+          "videoUrl": "https://raw.githubusercontent.com/u11150003-arch/winter-wildwest/main/right_bye.mp4",
+          "adjust": { "scale": 110, "x": 50, "y": 50, "start": 0, "end": 0 }
         }
       ]
     };
 
-    const CONFIG_KEY = "winter_wildwest_v2026_mp4_v5";
+    const CONFIG_KEY = "winter_wildwest_v2026_github_mp4_v5";
     let saved = localStorage.getItem(CONFIG_KEY);
     let ranchConfig = saved ? JSON.parse(saved) : RANCH_MASTER_CONFIG;
     let barnsData = ranchConfig.barns;
@@ -1007,7 +992,6 @@
       } catch(e) {}
     }
 
-    // 將 GitHub blob 網址轉為原始檔案串流網址 (raw.githubusercontent.com)
     function normalizeMediaUrl(url) {
       if (!url) return '';
       if (url.includes('github.com') && url.includes('/blob/')) {
@@ -1357,11 +1341,9 @@
           shield._hideTimer = setTimeout(() => shield.classList.remove('active'), 5400);
         }
       } else {
-        // GitHub MP4 與直接影片檔案滿版無黑邊播放
         if (activeIframe) activeIframe.classList.remove('active-video');
         directVideo.style.display = 'block';
         directVideo.loop = false;
-        directVideo.preload = 'auto';
         directVideo.src = normalizeMediaUrl(barn.videoUrl);
         directVideo.currentTime = startSec;
         directVideo.muted = false;
@@ -1565,7 +1547,6 @@
       renderPropsList();
     }
 
-    // 手機直立螢幕使用直向比例 (3:4) 釋放完整廣角視野，電腦維持 16:9 寬螢幕比例
     async function initUserWebcam() {
       const hint = document.getElementById('camHint');
       const video = document.getElementById('userCamVideo');
@@ -1575,34 +1556,10 @@
         try {
           hint.style.display = 'block';
           hint.innerText = "正在連線鏡頭 (僅於本機運作)...";
-
-          const isPortrait = window.innerHeight > window.innerWidth;
-          const videoConstraints = isPortrait
-            ? {
-                facingMode: "user",
-                width: { ideal: 720 },
-                height: { ideal: 960 },
-                aspectRatio: { ideal: 0.75 }
-              }
-            : {
-                facingMode: "user",
-                width: { ideal: 1280 },
-                height: { ideal: 720 }
-              };
-
-          let stream;
-          try {
-            stream = await navigator.mediaDevices.getUserMedia({
-              video: videoConstraints,
-              audio: false
-            });
-          } catch (constraintErr) {
-            stream = await navigator.mediaDevices.getUserMedia({
-              video: { facingMode: "user" },
-              audio: false
-            });
-          }
-
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" },
+            audio: false
+          });
           userCameraStream = stream;
           video.srcObject = stream;
           hint.style.display = 'none';
